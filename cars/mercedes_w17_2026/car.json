@@ -1,0 +1,100 @@
+{
+ "id": "mercedes_w17_2026",
+ "title": "梅赛德斯 W17（2026）",
+ "season": 2026,
+ "team": "Mercedes",
+ "chassis": "W17",
+ "spec": {
+  "event": "雪邦",
+  "note": "雪邦站青绿色涂装；车身后段按雪邦站车壳照片"
+ },
+ "driver": {
+  "name": "George Russell",
+  "number": 63
+ },
+ "own_parts": "own_parts.blend",
+ "own_surface": "own_surface.npz",
+ "dimensions": {
+  "wheelbase": 3.4,
+  "z_ref": 0.046
+ },
+ "groups": {
+  "rear_wing": {
+   "y": [
+    [
+     3.7,
+     3.55
+    ],
+    [
+     4.288,
+     4.11
+    ]
+   ],
+   "x": [
+    [
+     0,
+     0
+    ],
+    [
+     0.608,
+     0.58
+    ]
+   ]
+  }
+ },
+ "livery": {
+  "mode": "mask",
+  "image": "livery_mask.png"
+ },
+ "decals": "decals.json",
+ "tyres": {
+  "marks": [
+   {
+    "image": "pirelli_black",
+    "angle": 0,
+    "r0": 0.27,
+    "r1": 0.3145,
+    "span": 38
+   },
+   {
+    "image": "pzero",
+    "angle": 180,
+    "r0": 0.2735,
+    "r1": 0.3135,
+    "span": 66
+   }
+  ]
+ },
+ "estimates": [
+  "座舱口在双手处的宽度",
+  "防滚架支柱下半段的粗细和外撇角度（照片里被 Halo 挡住）",
+  "看不清位置的赞助商标志按审美摆放",
+  "悬挂内部连接点和变速箱外形",
+  "尾灯外框形状"
+ ],
+ "fin": {
+  "top": [
+   [
+    2.2,
+    0.988
+   ],
+   [
+    2.45,
+    0.945
+   ],
+   [
+    2.79,
+    0.893
+   ],
+   [
+    3.0,
+    0.868
+   ],
+   [
+    3.19,
+    0.849
+   ]
+  ],
+  "rear_bottom_y": 3.26
+ }
+}

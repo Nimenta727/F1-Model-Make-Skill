@@ -1,0 +1,192 @@
+{
+ "source": "FIA 2026 技术规则 Section C，Issue 17（2026-04-28）",
+ "url": "https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf",
+ "note": "这是部分关键值，由程序辅助摘录，用前请对照原文。FIA 已出更新版本，建模前先查最新 Issue。规则给的是允许范围，不是某台车的图纸。单位 mm。y 以前轴为 0；from=rear 时以后轴为 0。z 以参考平面为 0，模型里参考平面离地 z_ref 米。",
+ "z_ref": 0.046,
+ "dimensions": {
+  "wheelbase_max": [
+   3400,
+   "C2.3.3"
+  ],
+  "half_width_max": [
+   950,
+   "C2.3.1"
+  ],
+  "rim_diameter": [
+   463,
+   "C10.7.2a"
+  ],
+  "tyre_mount_width_front": [
+   315,
+   "C10.7.2a"
+  ],
+  "tyre_mount_width_rear": [
+   401.3,
+   "C10.7.2a"
+  ],
+  "disc_diameter_front": [
+   [
+    325,
+    345
+   ],
+   "C11.3.3"
+  ],
+  "disc_diameter_rear": [
+   [
+    260,
+    280
+   ],
+   "C11.3.3"
+  ],
+  "plank_thickness": [
+   10,
+   "C3.6"
+  ],
+  "mirror_glass": [
+   [
+    200,
+    50
+   ],
+   "C14.2.2"
+  ],
+  "rear_light_centre_z": [
+   [
+    295,
+    305
+   ],
+   "C14.3"
+  ]
+ },
+ "press": {
+  "tyre_width_front": [
+   280,
+   "媒体报道，非规则原文"
+  ],
+  "tyre_width_rear": [
+   375,
+   "媒体报道，非规则原文"
+  ],
+  "tyre_diameter": [
+   "705–710",
+   "媒体报道，非规则原文"
+  ]
+ },
+ "limits": [
+  {
+   "name": "前翼翼片",
+   "article": "RV-FW-PROFILES，附录 C2 第 22 条",
+   "match": [
+    "FW_Main",
+    "FW_Second",
+    "FW_Outer_Flap",
+    "FW_Static_Flap"
+   ],
+   "half_width": [
+    0,
+    675
+   ],
+   "y": [
+    -1250,
+    -475
+   ],
+   "z": [
+    60,
+    300
+   ]
+  },
+  {
+   "name": "尾翼翼片",
+   "article": "RV-RW-PROFILES，附录 C2 第 30 条",
+   "match": [
+    "RW_Main",
+    "RW_Secondary",
+    "RW_Upper"
+   ],
+   "from": "rear",
+   "half_width": [
+    0,
+    575
+   ],
+   "y": [
+    165,
+    630
+   ],
+   "z": [
+    725,
+    880
+   ],
+   "tol": 30
+  },
+  {
+   "name": "尾翼端板",
+   "article": "RV-RWEP-BODY，附录 C2 第 31 条",
+   "match": [
+    "RW_Endplate_Curved*"
+   ],
+   "from": "rear",
+   "half_width": [
+    345,
+    575
+   ],
+   "y": [
+    150,
+    750
+   ],
+   "z": [
+    250,
+    880
+   ],
+   "tol": 35
+  },
+  {
+   "name": "底板",
+   "article": "RV-FLOOR-BODY，附录 C2 第 4 条",
+   "match": [
+    "Floor_Skin"
+   ],
+   "half_width": [
+    0,
+    770
+   ],
+   "z": [
+    0,
+    275
+   ]
+  },
+  {
+   "name": "底板前导流板",
+   "article": "RV-FLOOR-BOARD",
+   "match": [
+    "BB_Board_?"
+   ],
+   "half_width": [
+    300,
+    890
+   ],
+   "y": [
+    650,
+    1400
+   ],
+   "z": [
+    0,
+    450
+   ],
+   "tol": 60
+  },
+  {
+   "name": "鼻锥和前车身",
+   "article": "RV-BODY-FRONT",
+   "match": [
+    "Nose_Cone"
+   ],
+   "half_width": [
+    0,
+    400
+   ],
+   "z": [
+    0,
+    970
+   ]
+  }
+ ]
+}

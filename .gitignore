@@ -1,0 +1,15 @@
+# 生成物
+cars/*/build/
+library/f1_2026_parts.blend
+library/*.tmp
+*.blend1
+__pycache__/
+*.pyc
+# 有版权或商标的素材，只留在本机
+cars/*/logos/
+cars/*/refs/*
+!cars/*/refs/sources.csv
+!cars/*/refs/cameras.json
+# 系统文件
+.DS_Store
+Thumbs.db

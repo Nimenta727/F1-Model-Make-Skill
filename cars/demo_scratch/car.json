@@ -1,0 +1,89 @@
+{
+ "id": "demo_scratch",
+ "title": "虚构示例车：从零建模的完整写法",
+ "season": 2026,
+ "team": "示例",
+ "chassis": "D26",
+ "spec": {
+  "event": "无",
+  "note": "不对应任何真实车队。竖高的进气口、窄侧箱、单支架尾翼，故意和 W17 完全不同"
+ },
+ "driver": {
+  "name": "",
+  "number": 0
+ },
+ "dimensions": {
+  "wheelbase": 3.4,
+  "z_ref": 0.046
+ },
+ "shape": "shape.json",
+ "parts": "parts.json",
+ "fin": {
+  "top": [
+   [
+    2.3,
+    0.955
+   ],
+   [
+    2.6,
+    0.9
+   ],
+   [
+    2.95,
+    0.845
+   ],
+   [
+    3.14,
+    0.82
+   ]
+  ],
+  "rear_bottom_y": 3.2
+ },
+ "louvres": {
+  "Rear": {
+   "count": 6,
+   "top": [
+    [
+     2.1,
+     0.62
+    ],
+    [
+     2.42,
+     0.55
+    ]
+   ],
+   "bottom": [
+    [
+     2.04,
+     0.47
+    ],
+    [
+     2.34,
+     0.42
+    ]
+   ],
+   "height": 0.028,
+   "bulge": 0.015,
+   "lean": 0.024
+  }
+ },
+ "place": {},
+ "groups": {},
+ "remove": [],
+ "palette": {
+  "primary": "#F2B705",
+  "helmet": "#F2B705",
+  "suit": "#1D2F6F",
+  "gloves": "#1D2F6F",
+  "boots": "#1D2F6F",
+  "tyre_band": "#C8102E"
+ },
+ "livery": "livery.json",
+ "decals": [],
+ "tyres": {
+  "marks": []
+ },
+ "estimates": [
+  "整台车都是虚构的"
+ ]
+}

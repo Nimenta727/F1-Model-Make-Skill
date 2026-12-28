@@ -1,0 +1,33 @@
+{
+ "id": "",
+ "title": "车队 底盘型号（2026）",
+ "season": 2026,
+ "team": "",
+ "chassis": "",
+ "spec": {
+  "event": "分站名",
+  "note": ""
+ },
+ "driver": {
+  "name": "",
+  "number": 0
+ },
+ "dimensions": {
+  "wheelbase": 3.4,
+  "z_ref": 0.046
+ },
+ "shape": "shape.json",
+ "parts": "parts.json",
+ "fin": {},
+ "louvres": {},
+ "place": {},
+ "groups": {},
+ "remove": [],
+ "palette": {},
+ "livery": "livery.json",
+ "decals": "decals.json",
+ "tyres": {
+  "marks": []
+ },
+ "estimates": []
+}

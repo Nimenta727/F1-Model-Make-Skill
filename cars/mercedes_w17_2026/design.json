@@ -1,0 +1,142 @@
+{
+ "unique": [
+  "进气箱是扁圆的大口，里面两条碳纤维防滚架支柱一直落到车身上，下方镂空",
+  "发动机盖两侧撒满三角星，星阵从 SOLERA 后面一直延伸到车尾",
+  "侧箱上有两组散热口：前面一条斜向楔形百叶，后面一组 S 形立式大叶片",
+  "Halo 中央是宽的三角过渡面，奔驰标贴在青绿弧带前面"
+ ],
+ "nose": {
+  "see": "鼻尖窄而低，前翼主片从鼻锥下方穿过，用两片吊架连接",
+  "from": [
+   "launch_front_01.jpg",
+   "launch_front45_01.jpg"
+  ],
+  "sure": "清楚"
+ },
+ "front_wing": {
+  "see": "三片翼，外段两片可动，端板外侧有宽脚板和斜小翼",
+  "from": [
+   "launch_front_01.jpg",
+   "launch_front45_01.jpg"
+  ],
+  "sure": "清楚"
+ },
+ "front_suspension": {
+  "see": "按推杆布置建模，上叉臂后倾",
+  "from": [
+   "launch_front45_01.jpg",
+   "late_front_detail_01.jpg"
+  ],
+  "sure": "大概"
+ },
+ "sidepod_inlet": {
+  "see": "开口在侧箱前上角，扁而宽，上唇比下唇略靠前，紧贴座舱外侧",
+  "from": [
+   "launch_front_01.jpg",
+   "launch_front45_01.jpg"
+  ],
+  "sure": "清楚"
+ },
+ "undercut": {
+  "see": "前下方掏空较深，从 y≈1.0 开始，到 2.2 m 附近收平",
+  "from": [
+   "late_sidepod_02.jpg",
+   "launch_side_01.webp"
+  ],
+  "sure": "清楚"
+ },
+ "sidepod_body": {
+  "see": "圆肩，后段顺着爬上发动机盖，没有平台；收腰在 2.2–2.9 m",
+  "from": [
+   "late_sidepod_01.webp",
+   "late_sidepod_02.jpg"
+  ],
+  "sure": "清楚"
+ },
+ "cooling_exits": {
+  "see": "前组 9 片斜向百叶；后组 8 片 S 形叶片，上端贴着发动机盖分缝",
+  "from": [
+   "late_sidepod_01.webp"
+  ],
+  "sure": "清楚"
+ },
+ "engine_cover": {
+  "see": "脊线从 0.995 m 平缓下降，侧面近乎竖直，底部外撇和侧箱相接",
+  "from": [
+   "late_sidepod_01.webp",
+   "launch_side_01.webp"
+  ],
+  "sure": "清楚"
+ },
+ "fin": {
+  "see": "从发动机盖脊线中段起，上缘缓降，后缘近乎竖直，约到 y=3.2",
+  "from": [
+   "launch_side_01.webp"
+  ],
+  "sure": "清楚"
+ },
+ "airbox": {
+  "see": "圆角扁圆口，两条支柱分成三格，支柱往下外撇落到车身",
+  "from": [
+   "launch_front45_01.jpg",
+   "other_cockpit_halo_01.jpeg"
+  ],
+  "sure": "清楚"
+ },
+ "halo": {
+  "see": "顶面有一条薄导流片，后脚与肩脊顺接",
+  "from": [
+   "launch_top_01.jpg",
+   "other_cockpit_halo_01.jpeg"
+  ],
+  "sure": "清楚"
+ },
+ "mirrors": {
+  "see": "扁长外壳，一根下支架加一根内侧翼形支架",
+  "from": [
+   "launch_top_01.jpg",
+   "other_cockpit_halo_01.jpeg"
+  ],
+  "sure": "清楚"
+ },
+ "floor": {
+  "see": "边缘有卷边和多道切口，前部三层导流板",
+  "from": [
+   "late_sidepod_02.jpg",
+   "late_floor_edge_01.jpg"
+  ],
+  "sure": "清楚"
+ },
+ "diffuser": {
+  "see": "出口高而窄，中央碰撞结构下方有尾灯",
+  "from": [
+   "launch_rear45_01.webp",
+   "late_rear_01.jpg"
+  ],
+  "sure": "大概"
+ },
+ "rear_wing": {
+  "see": "三片翼，双鹅颈支架；端板后缘下半段往前斜切",
+  "from": [
+   "launch_side_01.webp",
+   "launch_rear45_01.webp"
+  ],
+  "sure": "清楚"
+ },
+ "rear_suspension": {
+  "see": "推杆布置，下叉臂较低",
+  "from": [
+   "launch_rear45_01.webp"
+  ],
+  "sure": "看不清",
+  "plan": "车尾无遮挡照片不足，按常见布置估算，清单里已注明"
+ },
+ "livery": {
+  "see": "雪邦版：车头和侧箱大面积青绿，侧箱五块斜切色块，银色带收边，下部露碳",
+  "from": [
+   "late_sidepod_01.webp",
+   "late_front_detail_01.jpg"
+  ],
+  "sure": "清楚"
+ }
+}

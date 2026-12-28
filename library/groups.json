@@ -1,0 +1,351 @@
+{
+ "说明": "零件名通配符。own：每台车必须自己建的零件，不进通用库；follow_body：同一台车小改时跟着车身走的零件；parts：可整组改尺寸的部件",
+ "follow_body": [
+  "Body_Fastener*",
+  "Cover_*",
+  "Gill_*",
+  "Vent_*",
+  "Inlet_*",
+  "Nose_*",
+  "Pod_*",
+  "Port_*",
+  "Seam_*",
+  "Mark_*",
+  "Cavity_Cutter*",
+  "Antenna_*",
+  "Pitot_*",
+  "MR_*",
+  "Decal_*",
+  "Windscreen*",
+  "Cockpit_Trim*",
+  "Cockpit_Collar*",
+  "Halo_*",
+  "Roll_Hoop*",
+  "Safety_Pull*",
+  "Floor_Tie*",
+  "FWN_Pylon*",
+  "Bib_Support*"
+ ],
+ "parts": {
+  "front_wing": [
+   "FW_*",
+   "FWN_*",
+   "CTRL_FrontWing"
+  ],
+  "rear_wing": [
+   "RW_*",
+   "RWN_*",
+   "CTRL_RearWing",
+   "Rear_Wing*"
+  ],
+  "mirrors": [
+   "MR_*"
+  ],
+  "bargeboards": [
+   "BB_*"
+  ],
+  "floor_edge": [
+   "Floor_Edge_*",
+   "Floor_Slot_*",
+   "Floor_Long_Vane*",
+   "Floor_Delta_Vane*"
+  ],
+  "diffuser": [
+   "Diffuser_*"
+  ],
+  "nose_details": [
+   "Nose_Camera*",
+   "Nose_Sensor*",
+   "Antenna_*",
+   "Pitot_*"
+  ],
+  "exhaust": [
+   "Exhaust_*"
+  ],
+  "crash_structure": [
+   "Crash_*",
+   "Rain_*"
+  ]
+ },
+ "required": {
+  "鼻锥": [
+   "Nose_Cone"
+  ],
+  "车身": [
+   "Body_Skin"
+  ],
+  "发动机盖": [
+   "Engine_Cover"
+  ],
+  "进气口": [
+   "Airbox"
+  ],
+  "防滚架支柱": [
+   "Roll_Hoop*"
+  ],
+  "Halo": [
+   "Halo_Hoop"
+  ],
+  "前翼主翼": [
+   "FW_*"
+  ],
+  "前翼襟翼": [
+   "FW_*Flap*"
+  ],
+  "前翼端板": [
+   "FWN_Endplate*"
+  ],
+  "尾翼主翼": [
+   "RW_Main*"
+  ],
+  "尾翼襟翼": [
+   "RW_Upper*",
+   "RW_Flap*"
+  ],
+  "尾翼端板": [
+   "RW_Endplate*"
+  ],
+  "尾翼支柱": [
+   "RW_Pylon*"
+  ],
+  "底板": [
+   "Floor_Skin"
+  ],
+  "扩散器": [
+   "Diffuser_*"
+  ],
+  "前轮胎": [
+   "WL_Tyre_Front_*"
+  ],
+  "后轮胎": [
+   "WL_Tyre_Rear_*"
+  ],
+  "轮辋": [
+   "WL_Rim_Front_*"
+  ],
+  "前刹车盘": [
+   "WL_Disc_Front_*"
+  ],
+  "后刹车盘": [
+   "WL_Disc_Rear_*"
+  ],
+  "卡钳": [
+   "WL_Caliper*"
+  ],
+  "前悬挂": [
+   "UpperFore_Front_*"
+  ],
+  "后悬挂": [
+   "LowerAft_Rear_*"
+  ],
+  "推拉杆": [
+   "Pushrod_*"
+  ],
+  "传动轴": [
+   "HalfShaft_*"
+  ],
+  "后视镜": [
+   "MR_Shell*",
+   "Mirror_Shell*"
+  ],
+  "T 形摄像架": [
+   "Cam_Pylon"
+  ],
+  "排气管": [
+   "Exhaust_Pipe*"
+  ],
+  "尾灯": [
+   "Rain_Lens*"
+  ],
+  "头盔": [
+   "Dr_Helmet"
+  ],
+  "手套": [
+   "Dr_Glove_A"
+  ],
+  "方向盘": [
+   "SW_Body"
+  ],
+  "安全带": [
+   "Belt_Shoulder*"
+  ],
+  "头枕": [
+   "Headrest_Shell"
+  ],
+  "侧箱进气口": [
+   "Inlet_*Lip*"
+  ],
+  "散热口": [
+   "Gill_*Blade_*",
+   "Vent_*"
+  ]
+ },
+ "must_touch": [
+  [
+   "Roll_Hoop_Leg*",
+   "Body_Skin",
+   2
+  ],
+  [
+   "Roll_Hoop_Leg*",
+   "Airbox",
+   2
+  ],
+  [
+   "Halo_Hoop",
+   "Body_Skin",
+   3
+  ],
+  [
+   "Engine_Cover",
+   "Body_Skin",
+   3
+  ],
+  [
+   "Cam_Pylon",
+   "Airbox",
+   4
+  ],
+  [
+   "Airbox",
+   "Engine_Cover",
+   6
+  ],
+  [
+   "Dorsal_Fin_New",
+   "Engine_Cover",
+   4
+  ],
+  [
+   "FWN_Pylon*",
+   "Nose_Cone",
+   4
+  ],
+  [
+   "MR_Lower_Strut*",
+   "Body_Skin",
+   6
+  ],
+  [
+   "RW_Pylon*",
+   "Crash_*",
+   30
+  ],
+  [
+   "Mirror_Stay*",
+   "Body_Skin",
+   6
+  ],
+  [
+   "Safety_Pull_*_Base",
+   "Airbox",
+   60
+  ]
+ ],
+ "wheel_clear": [
+  "Body_Skin",
+  "BB_*",
+  "Floor_Skin",
+  "FWN_Endplate*",
+  "MR_Shell",
+  "Mirror_Shell*"
+ ],
+ "no_clip": [
+  [
+   [
+    "Dr_Glove_A",
+    "Dr_Glove_B"
+   ],
+   [
+    "Body_Skin",
+    "Cockpit_Liner"
+   ],
+   0
+  ],
+  [
+   [
+    "Dr_Helmet"
+   ],
+   [
+    "Halo_Hoop",
+    "Body_Skin"
+   ],
+   0
+  ],
+  [
+   [
+    "Dr_Glove_A",
+    "Dr_Glove_B"
+   ],
+   [
+    "SW_Body",
+    "SW_Grip*"
+   ],
+   0
+  ]
+ ],
+ "see_through": [
+  "Dr_Visor*",
+  "Dr_Tear*",
+  "Windscreen*",
+  "MR_Glass*"
+ ],
+ "studio": [
+  "ST_*",
+  "Studio_*",
+  "CAM_*",
+  "View_*",
+  "F1_*"
+ ],
+ "own": [
+  "Airbox*",
+  "Body_*",
+  "Cover_*",
+  "Dorsal_Fin_*",
+  "Engine_Cover",
+  "Gill_*",
+  "Inlet_*",
+  "Mark_*",
+  "Nose_*",
+  "Pod_*",
+  "Port_*",
+  "Roll_Hoop*",
+  "Seam_*",
+  "Vent_*",
+  "BB_*",
+  "Bib_Support*",
+  "Crash_Panel*",
+  "Crash_Top*",
+  "Crash_Winglet*",
+  "Diffuser_*",
+  "FW_*",
+  "FWN_*",
+  "CTRL_FrontWing",
+  "CTRL_RearWing",
+  "Floor_*",
+  "MR_*",
+  "RW_*",
+  "RWN_*",
+  "Rear_Wing*",
+  "Halo_Winglet*",
+  "Headrest_Ear*",
+  "Windscreen*",
+  "Cavity_Cutter",
+  "Cockpit_Trim*",
+  "Cockpit_Collar*",
+  "Decal_*"
+ ],
+ "fit_ref": {
+  "rear": [
+   0.28,
+   1.88,
+   0.7073
+  ],
+  "front": [
+   0,
+   0.9,
+   0.6781
+  ],
+  "pull_x": 0.137
+ }
+}
