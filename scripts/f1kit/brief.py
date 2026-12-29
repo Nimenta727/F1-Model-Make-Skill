@@ -22,6 +22,22 @@ ITEMS = {
     "rear_suspension": "后悬挂：推杆还是拉杆、叉臂位置",
     "livery": "涂装：底色、色块走向、哪里露碳、哑光还是亮光",
 }
+REUSE = {
+    "front_rim": "前轮辋：辐条几根、粗细、轮心样式",
+    "rear_rim": "后轮辋：辐条还是整块轮盖",
+    "brakes": "刹车风道和挡板露在外面的部分",
+    "front_arms": "前叉臂：高低、粗细",
+    "rear_arms": "后叉臂：高低、整流罩",
+    "exhaust": "排气尾管：粗细、几根、隔热罩",
+    "crash_light": "碰撞结构和尾灯外框",
+    "halo": "Halo 整流件、和车身的连接",
+    "headrest": "头枕和座舱包边",
+    "steering_wheel": "方向盘外形和布局",
+    "driver": "头盔、手套、车服",
+    "sensors": "皮托管、天线",
+    "camera": "T 形摄像架",
+}
+SAME = ("一样", "已改", "待改", "没照片", "规则统一")
 SURE = ("清楚", "大概", "看不清")
 
 
@@ -43,10 +59,27 @@ def status(car):
         if v.get("sure") == "看不清" and not (v.get("plan") or "").strip():
             e.append("看不清就要写 plan：怎么补资料，或按什么估")
         out.append((k, t, e, v.get("sure")))
+    r = d.get("reuse") or {}
+    for k, t in REUSE.items():                                    # 通用库的零件也要和原图比过，不能默认沿用
+        v = r.get(k) or {}
+        e = []
+        if v.get("same") not in SAME:
+            e.append("same 要写 " + "/".join(SAME))
+        elif v["same"] != "规则统一" and not (v.get("see") or "").strip():
+            e.append("没写原图上是什么样")
+        if v.get("same") in ("一样", "已改") and not v.get("from"):
+            e.append("没写依据哪张照片")
+        out.append(("reuse." + k, "沿用件 " + t, e, v.get("same")))
     u = [x for x in d.get("unique", []) if x.strip()]
     if len(u) < 3:
         out.append(("unique", "这台车最容易认出来的特征，至少 3 条", ["只写了 %d 条" % len(u)], None))
     return out
+
+
+def pending(car):
+    """还没和原图对上的沿用件。"""
+    r = (read_json(car.file("design.json")).get("reuse") or {}) if os.path.isfile(car.file("design.json")) else {}
+    return ["%s（%s）" % (t.split("：")[0], (r.get(k) or {}).get("same") or "没填") for k, t in REUSE.items() if (r.get(k) or {}).get("same") not in ("一样", "已改", "规则统一")]
 
 
 def check(car):

@@ -234,6 +234,9 @@ def run(car, surf, groups, report=None):
             if a < lo - r.get("tol", 15) or b > hi + r.get("tol", 15):
                 bad.append("%s %s：%.0f–%.0f，规则 %.0f–%.0f（%s）" % (r["name"], ax, a, b, lo, hi, r["article"]))
     add("E1", "外包尺寸在规则范围内", WARN if bad else OK, "；".join(bad))
+    from .brief import pending
+    p = pending(car)
+    add("F1", "沿用件都和原图对过", WARN if p else OK, "、".join(p))
     return out
 
 

@@ -177,5 +177,90 @@
   ],
   "sure": "清楚",
   "plan": ""
+ },
+ "reuse": {
+  "front_rim": {
+   "same": "待改",
+   "see": "短而粗的辐条，成对分布，外圈深盘亮黑；现在还是通用库的细长辐条",
+   "from": [
+    "side_nose_austria.jpg"
+   ]
+  },
+  "rear_rim": {
+   "same": "已改",
+   "see": "整块黑色轮盖，上面一圈放射状细槽",
+   "from": [
+    "side_rear_austria.jpg",
+    "podside_miami.png"
+   ]
+  },
+  "brakes": {
+   "same": "没照片",
+   "see": "被轮盖和轮胎挡住，看不清",
+   "from": []
+  },
+  "front_arms": {
+   "same": "已改",
+   "see": "上叉臂内端高，几乎到车身上沿",
+   "from": [
+    "cockpit_zandvoort.jpg",
+    "front_close_zandvoort.jpg"
+   ]
+  },
+  "rear_arms": {
+   "same": "没照片",
+   "see": "包在整流罩里，只看得到一部分",
+   "from": []
+  },
+  "exhaust": {
+   "same": "待改",
+   "see": "尾管明显更粗，上方有银色隔热罩；现在还是通用库的样式",
+   "from": [
+    "rear_miami.png"
+   ]
+  },
+  "crash_light": {
+   "same": "一样",
+   "see": "细长碰撞结构，方形尾灯带荧光黄框",
+   "from": [
+    "rear_miami.png",
+    "rear45_melbourne.png"
+   ]
+  },
+  "halo": {
+   "same": "已改",
+   "see": "后腿早早埋进车身隆起，旁边有两片小导流片",
+   "from": [
+    "mid_high_austria.jpg",
+    "podside_baku_c.png"
+   ]
+  },
+  "headrest": {
+   "same": "没照片",
+   "see": "只看得到上沿",
+   "from": []
+  },
+  "steering_wheel": {
+   "same": "没照片",
+   "see": "座舱里看不清",
+   "from": []
+  },
+  "driver": {
+   "same": "已改",
+   "see": "白底红蓝条纹、3 号；头盔外形是通用件",
+   "from": [
+    "cockpit_zandvoort.jpg"
+   ]
+  },
+  "sensors": {
+   "same": "待改",
+   "see": "鼻锥上是几根细杆弯成的框架，不是单根皮托管",
+   "from": [
+    "cockpit_zandvoort.jpg"
+   ]
+  },
+  "camera": {
+   "same": "规则统一"
+  }
  }
 }

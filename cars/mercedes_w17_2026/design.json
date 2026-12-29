@@ -138,5 +138,94 @@
    "late_front_detail_01.jpg"
   ],
   "sure": "清楚"
+ },
+ "reuse": {
+  "front_rim": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "rear_rim": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "brakes": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "front_arms": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "rear_arms": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "exhaust": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "crash_light": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "halo": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "headrest": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "steering_wheel": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "driver": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "sensors": {
+   "same": "一样",
+   "see": "通用库最初就是按这台车做的",
+   "from": [
+    "launch_side_01.webp"
+   ]
+  },
+  "camera": {
+   "same": "规则统一"
+  }
  }
 }
