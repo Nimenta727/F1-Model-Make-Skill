@@ -83,6 +83,8 @@ def build(car, args):
         make.seat(ctx)
     for tag, sp in (car.get("louvres") or {}).items():
         parts.louvres(sp, s, tag)
+    if not car.get("own_parts"):
+        parts.join_cutters(bpy.data.objects["Body_Skin"])
     parts.solid(bpy.data.objects["Body_Skin"])
     parts.remove(car.get("remove"))
     hook = os.path.join(car.dir, "parts.py")                      # 车型独有的零件写在这里：def build(ctx)
@@ -93,6 +95,7 @@ def build(car, args):
         ns["build"](ctx)
         print("车型专用零件：parts.py")
     parts.palette(car.get("palette"))
+    parts.look(car.get("view"))
     livery.apply(car.sub("livery"), s, car)
     bpy.context.view_layer.update()
     miss = parts.tyres(car.get("tyres"), car)
@@ -136,8 +139,8 @@ def preview(car, args):
 
 
 def solve(car, args):
-    s = surface(car)
     d = read_json(car.file("refs/cameras.json"))
+    s = surface(car) if any("hull" in a for p in d["photos"] for a in p["points"]) else None   # 只用已知尺寸的点时，不需要先有车身
     r = [camera.solve(p, s) for p in d["photos"]]
     write_json(car.file("refs/solved.json"), {"photos": r})
     for c in r:
@@ -159,6 +162,24 @@ def locate(car, args):
     c = _cams(car).get(args.get("photo"))
     if c is None:
         raise F1Error("没有解过这张照片：%s" % args.get("photo"))
+    px = [[float(x) for x in t.split(",")] for t in args["px"].split(";")]
+    if args.get("plane"):                                         # plane=x:0.0  和一个平面求交，没有模型也能量
+        a, val = args["plane"].split(":")
+        k = "xyz".index(a)
+        for u, v in px:
+            o, d = camera.ray(c, u, v)
+            print("%g,%g → %s" % (u, v, np.round(o + d * (float(val) - o[k]) / d[k], 3).tolist()))
+        return
+    if args.get("with"):                                          # with=另一张照片 px2=同名点  两张照片交会出三维坐标
+        c2 = _cams(car).get(args["with"])
+        if c2 is None:
+            raise F1Error("没有解过这张照片：%s" % args["with"])
+        for (u, v), (u2, v2) in zip(px, [[float(x) for x in t.split(",")] for t in args["px2"].split(";")]):
+            (o, d), (p, e) = camera.ray(c, u, v), camera.ray(c2, u2, v2)
+            t = np.linalg.lstsq(np.stack([d, -e], 1), p - o, rcond=None)[0]
+            a, b = o + d * t[0], p + e * t[1]
+            print("%g,%g + %g,%g → %s，两条视线相差 %.0f mm" % (u, v, u2, v2, np.round((a + b) / 2, 3).tolist(), np.linalg.norm(a - b) * 1000))
+        return
     open_car(car, args.get("file"))
     names = [o.name for o in bpy.data.objects if o.type == "MESH" and not o.hide_render and not o.name.startswith(("Logo_", "Studio_", "ST_"))]
     T, who, _, _ = bvh(names)

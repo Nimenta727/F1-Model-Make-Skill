@@ -1,0 +1,108 @@
+{
+ "id": "redbull_rb22_2026",
+ "title": "Red Bull Racing RB22（维斯塔潘 #3，2026 阿布扎比）",
+ "season": 2026,
+ "team": "Oracle Red Bull Racing",
+ "chassis": "RB22",
+ "spec": {
+  "event": "2026 阿布扎比（收官站）",
+  "note": "巴库版侧箱与底板 + 拉斯维加斯/阿布扎比前翼端板小翼；只用车尾出风，侧箱和发动机盖不开叶片"
+ },
+ "driver": {
+  "name": "Max Verstappen",
+  "number": 3
+ },
+ "dimensions": {
+  "wheelbase": 3.4,
+  "z_ref": 0.046
+ },
+ "shape": "shape.json",
+ "parts": "parts.json",
+ "fin": {
+  "top": [
+   [
+    2.16,
+    1.0
+   ],
+   [
+    2.22,
+    1.003
+   ],
+   [
+    2.44,
+    0.985
+   ],
+   [
+    2.74,
+    0.945
+   ],
+   [
+    3.05,
+    0.906
+   ],
+   [
+    3.33,
+    0.868
+   ]
+  ],
+  "rear_bottom_y": 3.42
+ },
+ "louvres": {},
+ "place": {},
+ "groups": {
+  "exhaust": {
+   "z": [
+    [
+     0.34,
+     0.415
+    ],
+    [
+     0.48,
+     0.56
+    ]
+   ]
+  }
+ },
+ "remove": [],
+ "palette": {
+  "primary": "#0A2062",
+  "helmet": "#F2F4F7",
+  "suit": "#0A1240",
+  "gloves": "#0E1018",
+  "boots": "#0A1240",
+  "tyre_band": "#D8202B"
+ },
+ "livery": "livery.json",
+ "decals": "decals.json",
+ "tyres": {
+  "marks": [
+   {
+    "image": "pirelli_white",
+    "angle": 0,
+    "r0": 0.27,
+    "r1": 0.3145,
+    "span": 38
+   },
+   {
+    "image": "pzero",
+    "angle": 180,
+    "r0": 0.2735,
+    "r1": 0.3135,
+    "span": 66
+   }
+  ]
+ },
+ "estimates": [
+  "阿布扎比那站发动机盖百叶和侧面竖槽是否打开：按奥地利、迈阿密照片做成打开",
+  "阿布扎比前翼小翼抬高了多少：FIA 文件只说抬高，没有数值",
+  "轮圈 Gate 标志的位置和大小",
+  "头盔条纹走向是估算；狮子图案和阿布扎比的纪念贴纸没有复刻",
+  "尾翼襟翼翻转方向和作动连杆的内部结构",
+  "扩散器内部、变速箱、悬挂内端连接点",
+  "后刹车导风片的片数和形状",
+  "后轮盖上槽口的精确数量"
+ ],
+ "removed_ok": [
+  "散热口"
+ ]
+}

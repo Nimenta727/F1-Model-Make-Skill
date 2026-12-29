@@ -1,10 +1,12 @@
 """造零件的基本工具：翼片、板件、支柱、放样体、进气口、座舱口、分缝、螺钉、管线。
 
 每台车把自己的零件写在 parts.json 里，一项一个零件：
-  {"type": "wing"|"plate"|"strut"|"loft"|"inlet"|"cockpit"|"seam"|"bolts"|"tube", "name": 零件名, ...}
+  {"type": "wing"|"plate"|"strut"|"loft"|"inlet"|"cockpit"|"seam"|"bolts"|"tube"|"patch"|"vents"|"exitduct"|"lathe"|"studs", "name": 零件名, ...}
 坐标都是米，写左半边（x ≥ 0），"mirror": true 自动出右边。各类型的参数见 references/parts.md。
 """
+import json
 import math
+import zlib
 
 import numpy as np
 
@@ -19,7 +21,10 @@ def need(p, *ks):
 
 
 def mat(p, default="LV_Black"):
-    """材质名，或 "#RRGGBB" / {"color","finish"} 直接给颜色。"""
+    """材质名，或 "#RRGGBB" / {"color","finish","pattern"} 直接给颜色。
+
+    finish：gloss 亮漆、metal 金属漆、satin 半哑、matte 哑光。
+    pattern：方块暗纹 {"color","size","density","tilt"}，和车身涂装的 pattern 同一个意思，用在端板这类整件上。"""
     import bpy
     m = p.get("mat", default)
     if isinstance(m, str) and not m.startswith("#"):
@@ -27,7 +32,11 @@ def mat(p, default="LV_Black"):
             raise F1Error("零件 %s：没有材质 %s" % (p.get("name"), m))
         return m
     c, fin = (m, "gloss") if isinstance(m, str) else (m["color"], m.get("finish", "gloss"))
-    n = "Paint_%s_%s" % (str(c).strip("#"), fin)
+    if fin not in ("gloss", "metal", "satin", "matte"):
+        raise F1Error("零件 %s：finish 只能是 gloss / metal / satin / matte" % p.get("name"))
+    pt = m.get("pattern") if isinstance(m, dict) else None
+    ex = {k: m[k] for k in ("pattern", "fade") if m.get(k)} if isinstance(m, dict) else {}
+    n = "Paint_%s_%s" % (str(c).strip("#"), fin) + ("_%04x" % (zlib.crc32(json.dumps(ex, sort_keys=True).encode()) & 0xffff) if ex else "")
     if n not in bpy.data.materials:
         q = bpy.data.materials["LV_Black"].copy()
         q.name = n
@@ -36,10 +45,77 @@ def mat(p, default="LV_Black"):
             q.node_tree.links.remove(l)
         b.inputs["Base Color"].default_value = (*color(c), 1)
         if fin == "metal":
-            b.inputs["Metallic"].default_value = .85
+            b.inputs["Metallic"].default_value = .6
+        if fin == "satin":
+            for k, v in (("Roughness", .42), ("Coat Weight", .15), ("Coat Roughness", .35)):
+                for l in list(b.inputs[k].links):
+                    q.node_tree.links.remove(l)
+                b.inputs[k].default_value = v
         if fin == "matte":
             b.inputs["Roughness"].default_value, b.inputs["Coat Weight"].default_value = .55, 0
+        if pt:
+            squares(q.node_tree, b, color(c), pt)
+        if isinstance(m, dict) and m.get("fade"):
+            fade(q.node_tree, b, color(c), m["fade"])
     return n
+
+
+def squares(t, b, base, pt):
+    """方块暗纹：位置取整成格子，每格随机决定深浅。用节点做，不需要贴图。"""
+    new, link = t.nodes.new, t.links.new
+    s, tl = float(pt.get("size", .02)), math.radians(pt.get("tilt", 0))
+    g = new("ShaderNodeNewGeometry")
+    r = new("ShaderNodeVectorRotate")
+    r.rotation_type, r.inputs["Angle"].default_value = "X_AXIS", tl
+    f = new("ShaderNodeVectorMath")
+    f.operation, f.inputs[1].default_value = "MULTIPLY", (0, 1 / s, 1 / s)
+    k = new("ShaderNodeVectorMath")
+    k.operation = "FLOOR"
+    w = new("ShaderNodeTexWhiteNoise")
+    c = new("ShaderNodeMath")
+    c.operation, c.inputs[1].default_value = "LESS_THAN", float(pt.get("density", .3))
+    x = new("ShaderNodeMix")
+    x.data_type = "RGBA"
+    A, B = [i for i in x.inputs if i.type == "RGBA"]
+    A.default_value, B.default_value = (*base, 1), (*color(pt["color"]), 1)
+    link(g.outputs["Position"], r.inputs["Vector"])
+    link(r.outputs[0], f.inputs[0])
+    link(f.outputs[0], k.inputs[0])
+    link(k.outputs[0], w.inputs["Vector"])
+    link(w.outputs["Value"], c.inputs[0])
+    link(c.outputs[0], x.inputs[0])
+    link(next(o for o in x.outputs if o.type == "RGBA"), b.inputs["Base Color"])
+
+
+def fade(t, b, base, sp):
+    """整件上下两色，如尾翼端板上蓝下黑。sp：{"z": [全变成 color 的高度, 全是主色的高度], "color", "inner": 朝内那面的颜色（可选）}。"""
+    new, link, i = t.nodes.new, t.links.new, b.inputs["Base Color"]
+
+    def mix(fac, col):
+        x = new("ShaderNodeMix")
+        x.data_type = "RGBA"
+        A, B = [k for k in x.inputs if k.type == "RGBA"]
+        if i.links:
+            link(i.links[0].from_socket, A)
+        else:
+            A.default_value = (*base, 1)
+        B.default_value = (*color(col), 1)
+        link(fac, x.inputs[0])
+        link(next(o for o in x.outputs if o.type == "RGBA"), i)
+    g, s = new("ShaderNodeNewGeometry"), new("ShaderNodeSeparateXYZ")
+    link(g.outputs["Position"], s.inputs[0])
+    r = new("ShaderNodeMapRange")
+    r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = sp["z"][1], sp["z"][0]
+    link(s.outputs[2], r.inputs["Value"])
+    mix(r.outputs[0], sp["color"])
+    if sp.get("inner"):
+        n, k, c = new("ShaderNodeSeparateXYZ"), new("ShaderNodeMath"), new("ShaderNodeMath")
+        link(g.outputs["Normal"], n.inputs[0])
+        k.operation, c.operation, c.inputs[1].default_value = "MULTIPLY", "LESS_THAN", -.01
+        link(n.outputs[0], k.inputs[0])
+        link(s.outputs[0], k.inputs[1])
+        link(k.outputs[0], c.inputs[0])
+        mix(c.outputs[0], sp["inner"])
 
 
 def airfoil(n=28, thick=.10, camber=.08, te=.012):
@@ -265,17 +341,19 @@ def cutter(name, V, F, target, both=True):
     import bmesh
     import bpy
     T = bpy.data.objects[target]
-    for sg, sd in (((1, "R"), (-1, "L")) if both else ((1, ""),)):
-        n = name + ("_" + sd if sd else "")
-        o = add_mesh(n, np.asarray(V) * [sg, 1, 1], F, "LV_Carbon", smooth=False)
-        b = bmesh.new()
-        b.from_mesh(o.data)
-        bmesh.ops.recalc_face_normals(b, faces=b.faces)
-        b.to_mesh(o.data)
-        b.free()
-        o.hide_render = o.hide_viewport = True
-        m = T.modifiers.new(n, "BOOLEAN")
-        m.object, m.solver = o, "EXACT"
+    V = np.asarray(V, float)
+    if both:                                                      # 左右合成一个刀具，只做一次布尔，又快又稳
+        n = len(V)
+        V, F = np.vstack([V, V * [-1, 1, 1]]), list(F) + [tuple(n + i for i in f[::-1]) for f in F]
+    o = add_mesh(name, V, F, "LV_Carbon", smooth=False)
+    b = bmesh.new()
+    b.from_mesh(o.data)
+    bmesh.ops.recalc_face_normals(b, faces=b.faces)
+    b.to_mesh(o.data)
+    b.free()
+    o.hide_render = o.hide_viewport = True
+    m = T.modifiers.new(name, "BOOLEAN")
+    m.object, m.solver = o, "EXACT"
 
 
 def project(loop, view, names, ctx, start=None):
@@ -323,8 +401,8 @@ def inlet(p, ctx):
     dr = {"front": np.array([0, 1., 0]), "side": np.array([-1., 0, 0]), "top": np.array([0, 0, -1.])}[view]
     dep = p.get("depth", .28)
     end = c + (np.array(p["path"], float) if p.get("path") else dr * dep)
-    out = P - dr * .06
-    cut = [out, P + dr * p.get("cut", .05)]
+    h = P @ dr                                                    # 刀具前后两端做成平面：端面不平时布尔会失败或漏切
+    cut = [P + dr * (h.min() - .03 - h)[:, None], P + dr * (h.max() + p.get("cut", .02) - h)[:, None]]
     V, F = skin(cut)
     cutter(p["name"] + "_Cutter", V, F, "Body_Skin", p.get("mirror", True))
     r = p.get("lip", .006)
@@ -336,6 +414,7 @@ def inlet(p, ctx):
         R.append(c + (end - c) * u + (P - c) * (1 - (1 - sh) * e) * np.where(np.abs(dr) > .5, 1 - e, 1) + dr * .001)
     V, F = skin(R, caps=False)
     o = add_mesh(p["name"] + "_Duct", V, F, mat({"name": p["name"], "mat": p.get("duct_mat", "LV_Carbon")}), "Internals", mirror=p.get("mirror", True), solid=.002)
+    o["f1_axis"] = [float(v) for v in (*(c - dr * .05), *end)]     # 检查 C4 沿这条线看进气口有没有真的打通
     if p.get("core", True):                                       # 散热芯：竖直翅片 + 横管
         E = R[-1]
         lo, hi = E.min(0), E.max(0)
@@ -389,17 +468,17 @@ def seam(p, ctx):
 
 
 def bolts(p, ctx):
-    """沿一条线均匀排快拆螺钉。path：[[y,z],...]，spacing 间距，size 半径。"""
-    need(p, "name", "path")
+    """沿一条线均匀排快拆螺钉。path：[[y,z],...]，spacing 间距，size 半径；或者用 at：[[y,z],...] 一颗一颗指定。"""
+    need(p, "name")
     s = ctx["surface"]
-    P = p["path"]
+    P = p.get("path") or [[0, 0], [1, 0]]
     L = sum(math.dist(a, b) for a, b in zip(P[:-1], P[1:]))
     n = max(2, int(p.get("count") or round(L / p.get("spacing", .12)) + 1))
     r = p.get("size", .0045)
     V, F = [], []
     A = np.linspace(0, 2 * math.pi, 25)[:-1]
     hexa = .42 + .10 * np.cos(6 * A)                              # 梅花孔
-    for y, z, _ in dense([[a[0], a[1], 0] for a in P], n):
+    for y, z, _ in [[*a, 0] for a in p["at"]] if p.get("at") else dense([[a[0], a[1], 0] for a in P], n):
         q, m = s.at(y, z)
         a = np.cross(m, [0, 0, 1.])
         a /= max(np.linalg.norm(a), 1e-9)
@@ -407,6 +486,160 @@ def bolts(p, ctx):
         k = len(V)
         for rr, h in ((np.full(24, 1.), -.0006), (np.full(24, 1.), .0005), (np.full(24, .9), .0009), (hexa, .0009), (hexa * .9, -.0010)):
             V += [q + (a * np.cos(t) + b * np.sin(t)) * r * w + m * h for t, w in zip(A, rr)]
+        F += [tuple(k + i for i in f) for f in grid_faces(4, 24, wrap=True)] + [tuple(range(k + 96, k + 120))]
+    return add_mesh(p["name"], V, F, mat(p, "Fst_Ti"), mirror=p.get("mirror", True))
+
+
+def flat(q, st):
+    """把 [[u,v],...] 轮廓切成边长约 st 的网格，返回 (点, 面)，好贴到曲面上。"""
+    import bmesh
+    b = bmesh.new()
+    b.faces.new([b.verts.new((u, v, 0)) for u, v in q])
+    for ax in (0, 1):
+        for t in np.arange(q[:, ax].min() + st, q[:, ax].max(), st):
+            co, no = [0, 0, 0], [0, 0, 0]
+            co[ax], no[ax] = t, 1
+            bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=co, plane_no=no)
+    b.verts.index_update()
+    V, F = [v.co[:2] for v in b.verts], [tuple(v.index for v in f.verts) for f in b.faces]
+    b.free()
+    return V, F
+
+
+def patch(p, ctx):
+    """贴着车身的面片：检修盖、遮板、碳纤维补片、暗槽。outline：[[y,z],...] 或 circle：[y, z, 半径]；lift 高出车身多少；edge：是否描一圈分缝。"""
+    need(p, "name")
+    if p.get("circle"):
+        y, z, r = p["circle"]
+        q = np.array([[y + r * math.cos(a), z + r * math.sin(a)] for a in np.linspace(0, 2 * math.pi, 41)[:-1]])
+    else:
+        need(p, "outline")
+        q = round_poly(p["outline"], p.get("round", 0))
+    s, h = ctx["surface"], p.get("lift", .0006)
+    V, F = flat(np.array(q, float), p.get("div", .008))
+    P = [np.add(*[np.array(k) * w for k, w in zip(s.at(y, z), (1, h))]) for y, z in V]
+    if p.get("edge"):
+        seam({"name": p["name"] + "_Edge", "path": [list(map(float, k)) for k in np.vstack([q, q[:1]])], "width": p.get("edge_width", .0016), "mirror": p.get("mirror", True)}, ctx)
+    if p.get("fill", True):
+        return add_mesh(p["name"], P, F, mat(p, "LV_Carbon"), mirror=p.get("mirror", True))
+
+
+def pocket(name, loops, ctx, depth, both=True):
+    """在车身上真的切出浅坑：loops 是一组 [[y,z],...] 轮廓，全部并成一个刀具只做一次布尔。返回 [(轮廓上的点, 平均外法线)]。"""
+    s, V, F, out = ctx["surface"], [], [], []
+    for q in loops:
+        d = np.r_[0, np.cumsum(np.hypot(*np.diff(np.vstack([q, q[:1]]), axis=0).T))]   # 沿轮廓加密，刀口才贴着曲面走
+        t = np.linspace(0, d[-1], max(48, int(d[-1] / .004)) + 1)[:-1]
+        q = np.stack([np.interp(t, d, np.r_[q[:, k], q[0, k]]) for k in (0, 1)], 1)
+        P, N = [np.array(a) for a in zip(*[s.at(y, z) for y, z in q])]
+        n = N.mean(0) / np.linalg.norm(N.mean(0))
+        h = (P @ n)[:, None]                                      # 刀具两端做成平面，否则布尔会失败或占光内存
+        v, f = skin([P + n * (h.max() + .02 - h), P + n * (h.min() - depth - h)])
+        F += [tuple(len(V) + k for k in g) for g in f]
+        V += [tuple(k) for k in v]
+        out.append((P, n))
+    cutter(name + "_Cutter", V, F, "Body_Skin", both)
+    W, G = [], []
+    for P, n in out:                                              # 坑壁和坑底：深色内衬，比刀口缩进 0.3 毫米
+        c = P.mean(0)
+        P = c + (P - c) * (1 - .0003 / max(1e-6, np.linalg.norm(P - c, axis=1).min()))
+        v, f = skin([P - n * .0004, P - n * (depth - .0006)], caps=False)
+        G += [tuple(len(W) + k for k in g) for g in f] + [tuple(len(W) + len(P) + k for k in range(len(P)))]
+        W += [tuple(k) for k in v]
+    add_mesh(name + "_Pocket", W, G, "Gill_Dark", mirror=both, smooth=False)
+    return out
+
+
+def vents(p, ctx):
+    """一排散热百叶：车身上切出真开口，里面一片压一片的宽叶片，每片从前缘的深处升到后缘和车身齐平。
+
+    quad：开口四角 [前下, 前上, 后上, 后下]，每个是 [y,z]；count 片数；depth 坑深；gap 每片后缘露出的缝。"""
+    need(p, "name", "quad", "count")
+    A, B, C, D = [np.array(k, float) for k in p["quad"]]
+    s, n, dp = ctx["surface"], int(p["count"]), p.get("depth", .022)
+    (P, m), = pocket(p["name"], [np.array([A, B, C, D])], ctx, dp, p.get("mirror", True))
+    V, F, gap = [], [], p.get("gap", .0045) / max(1e-6, np.linalg.norm(D - A))
+
+    def at(u, v):
+        return s.at(*((A * (1 - u) + D * u) * (1 - v) + (B * (1 - u) + C * u) * v))[0]
+    for i in range(n):
+        a, b = (i - .28) / n, (i + 1) / n - (gap if i < n - 1 else .004)
+        k = len(V)
+        for g in range(13):
+            t = g / 12
+            u = a + (b - a) * t
+            for h in range(13):
+                V.append(at(max(u, .004), .012 + .976 * h / 12) - m * (dp * .72 * (1 - float(ease(min(1, t * 1.05)))) - .0002 + (dp * .15 if u < .004 else 0)))
+        F += [tuple(k + j for j in q) for q in grid_faces(12, 12)]
+    return add_mesh(p["name"] + "_Blade", V, F, mat(p, "LV_Carbon_Satin"), mirror=p.get("mirror", True), solid=.0016, bevel=.0004)
+
+
+def exitduct(p, ctx):
+    """嵌进车身的出气口：前缘是车身边，里面一块斜坡从深处往后升到齐平。outline：[[y,z],...]；depth 前缘处的深度；mat 斜坡材质。"""
+    need(p, "name", "outline")
+    q, dp = round_poly(p["outline"], p.get("round", 2)), p.get("depth", .03)
+    s = ctx["surface"]
+    (P, m), = pocket(p["name"], [np.array(q)], ctx, dp, p.get("mirror", True))
+    V, F = flat(np.array(q, float), .005)
+    y0, y1 = q[:, 0].min(), q[:, 0].max()
+    c = q.mean(0)
+    X = []
+    for y, z in V:
+        t = float(np.clip((y - y0) / (y1 - y0), 0, 1))
+        yy, zz = c + (np.array([y, z]) - c) * .993
+        X.append(np.array(s.at(yy, zz)[0]) - m * (dp * .93 * (1 - math.sin(t * math.pi / 2) ** p.get("power", 1.0)) + .0002))
+    return add_mesh(p["name"] + "_Ramp", X, F, mat(p, "LV_Carbon_Satin"), mirror=p.get("mirror", True), solid=.0015)
+
+
+def lathe(p, ctx):
+    """绕横轴转一圈的零件：轮盖、轮圈色环、轮心圈。center：[y, z] 轮心；profile：[[x, 半径],...]；slots：{"count","r":[内,外],"width","skew"} 盖面开槽；
+    parent：跟着谁转，写 "Spin_Rear_{side}"（{side} 自动换成 R / L，R 在 x>0 一侧）。"""
+    import bpy
+    need(p, "name", "center", "profile")
+    P, n = np.array(p["profile"], float), p.get("seg", 96)
+    cy, cz = p["center"]
+    fx = pchip(*zip(*sorted((float(r), float(x)) for x, r in P))) if p.get("slots") else None
+    for sg, sd in ((1, "R"), (-1, "L")):
+        A = np.linspace(0, 2 * math.pi, n + 1)[:-1]
+        V = [(sg * x, cy + r * math.cos(a), cz + r * math.sin(a)) for x, r in P for a in A]
+        obs = [add_mesh("%s_%s" % (p["name"], sd), V, grid_faces(len(P) - 1, n, wrap=True), mat(p, "LV_Black"), p.get("col", "Wheels") if p.get("col", "Wheels") in bpy.data.collections else "Aero", solid=p.get("thick"))]
+        q = p.get("slots")
+        if q:
+            V, F = [], []
+            for i in range(q["count"]):
+                a0 = 2 * math.pi * i / q["count"]
+                k = len(V)
+                for b in range(9):
+                    r = q["r"][0] + (q["r"][1] - q["r"][0]) * b / 8
+                    for t in (-1, 1):
+                        a = a0 + q.get("skew", 0) * b / 8 + t * q.get("width", .006) / 2 / r
+                        V.append((sg * (float(fx(r)) + .0008), cy + r * math.cos(a), cz + r * math.sin(a)))
+                F += [tuple(k + j for j in g) for g in grid_faces(8, 1)]
+            obs.append(add_mesh("%s_Slots_%s" % (p["name"], sd), V, F, "Void", smooth=False))
+        pa = p.get("parent")
+        if pa:
+            pa = bpy.data.objects.get(pa.replace("{side}", sd))
+            if pa is None:
+                raise F1Error("零件 %s 的 parent 不存在" % p["name"])
+            for o in obs:
+                o.parent, o.matrix_parent_inverse = pa, pa.matrix_world.inverted()
+
+
+def studs(p, ctx):
+    """指定位置的螺钉头。at：[[x,y,z],...]；axis：朝向 "x" / "y" / "z" 或向量；size 半径；tall 高度。"""
+    need(p, "name", "at")
+    ax = {"x": (1, 0, 0), "y": (0, -1, 0), "z": (0, 0, 1)}.get(p.get("axis", "x"), p.get("axis", "x"))
+    m = np.array(ax, float) / np.linalg.norm(ax)
+    a = np.cross(m, [0, 0, 1.] if abs(m[2]) < .9 else [1., 0, 0])
+    a /= np.linalg.norm(a)
+    b, r, h = np.cross(m, a), p.get("size", .004), p.get("tall", .0015)
+    T = np.linspace(0, 2 * math.pi, 25)[:-1]
+    hexa = .45 + .08 * np.cos(6 * T)
+    V, F = [], []
+    for q in np.array(p["at"], float):
+        k = len(V)
+        for rr, z in ((T * 0 + 1, -.001), (T * 0 + 1, h * .7), (T * 0 + .88, h), (hexa, h), (hexa * .9, h - .0012)):
+            V += [q + (a * np.cos(t) + b * np.sin(t)) * r * w + m * z for t, w in zip(T, rr)]
         F += [tuple(k + i for i in f) for f in grid_faces(4, 24, wrap=True)] + [tuple(range(k + 96, k + 120))]
     return add_mesh(p["name"], V, F, mat(p, "Fst_Ti"), mirror=p.get("mirror", True))
 
@@ -459,7 +692,7 @@ def airbox(p, ctx):
     return o
 
 
-KIND = {f.__name__: f for f in (wing, plate, strut, loft, tube, inlet, cockpit, seam, bolts, airbox)}
+KIND = {f.__name__: f for f in (wing, plate, strut, loft, tube, inlet, cockpit, seam, bolts, airbox, patch, vents, exitduct, lathe, studs)}
 
 
 def run(items, ctx):

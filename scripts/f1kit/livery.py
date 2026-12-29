@@ -4,6 +4,7 @@
   {"name": "侧箱主色", "color": "#1B2A6B", "finish": "gloss|metal|matte|carbon", "view": "side|top",
    "polygon": [[y, z], ...] 或 [[y, x], ...], "round": 圆角次数, "on": ["body","cover","airbox","fin"],
    "limit": {"x": [最小, 最大], "y": .., "z": .., "nz": ..}}
+"pattern": {"kind": "squares", "size": 边长米, "density": 0–1, "seed": 1, "tilt": 度} 只在色块范围内撒方块暗纹。
 不写 polygon 表示整块（再用 limit 收窄）。左右自动对称。
 """
 import numpy as np
@@ -37,6 +38,25 @@ def _grid(P, w=W, h=H):
     return A.transpose(1, 0, 2), nz.T                               # 行 = 截面方向，列 = 车长
 
 
+def _squares(a, b, sp):
+    """按网格随机撒小方块：每格一块，位置、大小、转角都略有变化。越靠低频噪声的谷底越稀，像织锦那样成片出现。"""
+    if sp.get("kind", "squares") != "squares":
+        raise F1Error("涂装花纹只支持 squares")
+    s, t = float(sp.get("size", .02)), np.radians(sp.get("tilt", 12.))
+    u, v = (a * np.cos(t) + b * np.sin(t)) / (s * 1.35), (b * np.cos(t) - a * np.sin(t)) / (s * 1.35)
+    i, j = np.floor(u).astype(np.int64), np.floor(v).astype(np.int64)
+
+    def rnd(k):
+        h = (i * 73856093) ^ (j * 19349663) ^ (k * 83492791 + int(sp.get("seed", 1)) * 2654435761)
+        h = (h ^ (h >> 13)) * 1274126177 & 0x7fffffff
+        return (h % 100003) / 100003.
+    w = .5 + .25 * np.sin(i * .37 + 1.3 * np.sin(j * .23)) + .25 * np.sin(j * .41 + .9 * np.sin(i * .19))
+    on = rnd(1) < float(sp.get("density", .5)) * (.35 + 1.1 * w)
+    hs = .24 + .24 * rnd(2)
+    d = np.maximum(np.abs(u - i - .5 - (rnd(3) - .5) * .2), np.abs(v - j - .5 - (rnd(4) - .5) * .2))
+    return (np.clip((hs - d) * s * 1.35 / .0008 + .5, 0, 1) * on).astype(np.float32)
+
+
 def paint(P, zones, base, tag):
     A, nz = _grid(P)
     x, y, z = np.abs(A[..., 0]), A[..., 1], A[..., 2]
@@ -60,6 +80,10 @@ def paint(P, zones, base, tag):
         for k, (lo, hi) in (q.get("limit") or {}).items():
             w = .0009 if k != "nz" else .03
             cov *= np.clip((ch[k] - lo) / w + .5, 0, 1) * np.clip((hi - ch[k]) / w + .5, 0, 1)
+        if q.get("pattern"):
+            for r in range(0, len(cov), 128):                     # 分块算，省内存
+                k = slice(r, r + 128)
+                cov[k] *= _squares(y[k], np.where(nz[k] > .75, x[k], z[k]), q["pattern"])
         f = FIN.get(q.get("finish", "gloss"))
         if f is None:
             raise F1Error("涂装色块 %s：finish 只能是 %s" % (q.get("name"), "/".join(FIN)))
@@ -163,12 +187,13 @@ def apply(sp, surf, car):
         q = surf.C1[i][:, :, [0, 2]]
         return ((q - np.stack([np.abs(a[:, 0]), a[:, 2]], 1)[:, None]) ** 2).sum(2).argmin(1) / (nc - 1)
     jobs.append(("cover", surf.C1, [("Engine_Cover", cov)]))
-    ab = verts(O["Airbox"].data)
+    ab = verts(O["Airbox"].data) if "Airbox" in O else np.zeros((0, 3))   # 试搭阶段可以还没有进气箱
     k = len(ab) // 96
-    G = np.concatenate([ab[:k * 96].reshape(k, 96, 3)[7:], ab[:k * 96].reshape(k, 96, 3)[7:, :1]], 1)
-    G = G[np.argsort(G[:, :, 1].mean(1), kind="stable")]
-    va = np.r_[np.tile(np.arange(96), k), np.zeros(len(ab) - k * 96)] / 96
-    jobs.append(("airbox", G, [("Airbox", lambda a: va)]))
+    if k:
+      G = np.concatenate([ab[:k * 96].reshape(k, 96, 3)[7:], ab[:k * 96].reshape(k, 96, 3)[7:, :1]], 1)
+      G = G[np.argsort(G[:, :, 1].mean(1), kind="stable")]
+      va = np.r_[np.tile(np.arange(96), k), np.zeros(len(ab) - k * 96)] / 96
+      jobs.append(("airbox", G, [("Airbox", lambda a: va)]))
     fin = O.get("Dorsal_Fin_New")
     f = verts(fin.data) if fin else np.array([[0, 2.2, .6], [0, 3., .9]])
     zl, zh = f[:, 2].min(), f[:, 2].max()

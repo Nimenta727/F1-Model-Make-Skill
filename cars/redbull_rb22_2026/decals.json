@@ -1,0 +1,1870 @@
+[
+{
+"name": "Cover_Bull_L",
+"image": "bull_cover",
+"center": [
+0.12,
+2.505,
+0.868
+],
+"text": [
+0,
+1,
+0.045
+],
+"dir": [
+-0.97,
+0,
+-0.25
+],
+"width": 1.1,
+"on": [
+"Engine_Cover",
+"Airbox",
+"Body_Skin"
+],
+"both": false,
+"back": 0.1,
+"depth": 0.2,
+"jump": 0.06,
+"dens": 0.0025
+},
+{
+"name": "Cover_Bull_R",
+"image": "bull_cover_r",
+"center": [
+-0.12,
+2.505,
+0.868
+],
+"text": [
+0.0,
+-1.0,
+-0.045
+],
+"dir": [
+0.97,
+0.0,
+-0.25
+],
+"width": 1.1,
+"on": [
+"Engine_Cover",
+"Airbox",
+"Body_Skin"
+],
+"both": false,
+"back": 0.1,
+"depth": 0.2,
+"jump": 0.06,
+"dens": 0.0025
+},
+{
+"name": "Nose_Bull_L",
+"image": "bull_left",
+"center": [
+0.12,
+-0.59,
+0.408
+],
+"text": [
+0,
+1,
+0.03
+],
+"dir": [
+-0.96,
+0,
+-0.28
+],
+"width": 0.435,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.1,
+"depth": 0.12
+},
+{
+"name": "Nose_Bull_R",
+"image": "bull_right",
+"center": [
+-0.12,
+-0.59,
+0.408
+],
+"text": [
+0.0,
+-1.0,
+-0.03
+],
+"dir": [
+0.96,
+0.0,
+-0.28
+],
+"width": 0.435,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.1,
+"depth": 0.12
+},
+{
+"name": "Pod_Oracle",
+"image": "oracle_white",
+"center": [
+0.66,
+1.845,
+0.381
+],
+"text": [
+0,
+1,
+-0.265
+],
+"dir": [
+-1,
+0,
+-0.05
+],
+"width": 0.99,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.08,
+"depth": 0.1
+},
+{
+"name": "Side_RedBull",
+"image": "redbull_word",
+"center": [
+0.36,
+2.6,
+0.4
+],
+"text": [
+0,
+1,
+-0.005
+],
+"dir": [
+-1,
+0,
+-0.12
+],
+"width": 0.668,
+"on": [
+"Body_Skin",
+"Engine_Cover"
+],
+"both": true,
+"back": 0.13,
+"depth": 0.3,
+"jump": 0.05
+},
+{
+"name": "Shoulder_Rokt",
+"image": "rokt_white",
+"center": [
+0.345,
+1.665,
+0.676
+],
+"text": [
+0,
+1,
+-0.02
+],
+"dir": [
+-1,
+0,
+-0.55
+],
+"width": 0.232,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Pod_Damac",
+"image": "damac_white",
+"center": [
+0.505,
+1.285,
+0.62
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-0.15,
+0,
+-1
+],
+"width": 0.235,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Lip_Pepe",
+"image": "pepejeans_white",
+"center": [
+0.415,
+1.105,
+0.64
+],
+"text": [
+0.72,
+1,
+-0.08
+],
+"dir": [
+-0.12,
+0.12,
+-1
+],
+"width": 0.165,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Side_Carlyle",
+"image": "carlyle_white",
+"center": [
+0.26,
+0.737,
+0.529
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0.12,
+0
+],
+"width": 0.335,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Side_1Password",
+"image": "password_white",
+"center": [
+0.26,
+0.742,
+0.42
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0.12,
+0
+],
+"width": 0.335,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Side_HardRock",
+"image": "hardrock_white",
+"center": [
+0.44,
+1.195,
+0.385
+],
+"text": [
+0.62,
+0.78,
+0
+],
+"dir": [
+-0.62,
+0.78,
+0
+],
+"width": 0.135,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Pod_Clear",
+"image": "clear_white",
+"center": [
+0.66,
+2.13,
+0.146
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.145,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Pod_Siemens",
+"image": "siemens_white",
+"center": [
+0.66,
+2.375,
+0.157
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.165,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Pod_Hexagon",
+"image": "hexagon_white",
+"center": [
+0.66,
+2.565,
+0.137
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.135,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"split": true
+},
+{
+"name": "Rear_Ford",
+"image": "ford_oval",
+"center": [
+0.15,
+3.275,
+0.56
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.35
+],
+"width": 0.205,
+"on": [
+"Body_Skin",
+"Engine_Cover"
+],
+"both": true
+},
+{
+"name": "Rear_Racing",
+"image": "racing_white",
+"center": [
+0.17,
+3.265,
+0.5
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.25
+],
+"width": 0.205,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "BB_Indeed",
+"image": "indeed_white",
+"center": [
+0.8,
+1.035,
+0.174
+],
+"text": [
+0,
+1,
+0.055
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.315,
+"on": [
+"BB_Board_*"
+],
+"both": true,
+"split": true
+},
+{
+"name": "Nose_TAG",
+"image": "tagheuer_color",
+"center": [
+0.105,
+0.44,
+0.68
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-0.12,
+0,
+-1
+],
+"width": 0.09,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Nose_Mobil1",
+"image": "mobil1_color",
+"center": [
+0,
+-0.625,
+0.6
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.125,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Pirelli",
+"image": "pirelli_white",
+"center": [
+0,
+-0.56,
+0.6
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.125,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Neat",
+"image": "neat_white",
+"center": [
+0,
+-0.5,
+0.6
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.1,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Carlyle",
+"image": "carlyle_white",
+"center": [
+0,
+-0.448,
+0.6
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.13,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Maui",
+"image": "mauijim_white",
+"center": [
+0,
+-0.398,
+0.6
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.095,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Ava",
+"image": "avatrade_white",
+"center": [
+0,
+-0.343,
+0.6
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.095,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_ATT",
+"image": "att_white",
+"center": [
+0,
+-0.29,
+0.6
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.115,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Gate",
+"image": "gate_white",
+"center": [
+0,
+-0.237,
+0.6
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.115,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Visa",
+"image": "visa_white",
+"center": [
+0,
+-0.182,
+0.6
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.105,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Ford",
+"image": "ford_oval",
+"center": [
+0,
+-1.045,
+0.45
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.075,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_FordRacing",
+"image": "racing_white",
+"center": [
+0,
+-1.075,
+0.45
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.062,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5,
+"color": "#101828"
+},
+{
+"name": "Nose_Number",
+"image": "number_3_ring",
+"center": [
+0,
+0.02,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.1,
+-1
+],
+"width": 0.2,
+"on": [
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Oracle",
+"image": "oracle_white",
+"center": [
+0,
+0.6,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.1,
+-1
+],
+"width": 0.15,
+"on": [
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Fin_Number_L",
+"image": "number_3_fin",
+"center": [
+0.06,
+3.192,
+0.795
+],
+"text": [
+0,
+1,
+-0.14
+],
+"dir": [
+-1,
+0,
+-0.1
+],
+"width": 0.285,
+"on": [
+"Dorsal_Fin_New",
+"Engine_Cover"
+],
+"both": false,
+"back": 0.1,
+"depth": 0.14
+},
+{
+"name": "Fin_Number_R",
+"image": "number_3_fin_r",
+"center": [
+-0.06,
+3.192,
+0.795
+],
+"text": [
+0.0,
+-1.0,
+0.14
+],
+"dir": [
+1.0,
+0.0,
+-0.1
+],
+"width": 0.285,
+"on": [
+"Dorsal_Fin_New",
+"Engine_Cover"
+],
+"both": false,
+"back": 0.1,
+"depth": 0.14
+},
+{
+"name": "Halo_Damac",
+"image": "damac_white",
+"center": [
+0.232,
+1.165,
+0.85
+],
+"text": [
+0.55,
+1,
+-0.16
+],
+"dir": [
+-0.85,
+0.45,
+-0.3
+],
+"width": 0.11,
+"on": [
+"Halo_Hoop"
+],
+"both": true
+},
+{
+"name": "Halo_Visa",
+"image": "visa_white",
+"center": [
+0.318,
+1.375,
+0.808
+],
+"text": [
+0.12,
+1,
+-0.21
+],
+"dir": [
+-1,
+0.12,
+-0.28
+],
+"width": 0.085,
+"on": [
+"Halo_Hoop"
+],
+"both": true
+},
+{
+"name": "EP_Mobil",
+"image": "mobil_color",
+"center": [
+0.6,
+-0.6,
+0.338
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.225,
+"on": [
+"FWN_Endplate*"
+],
+"both": true
+},
+{
+"name": "EP_ATT",
+"image": "att_white",
+"center": [
+0.5,
+-0.6,
+0.335
+],
+"text": [
+0,
+-1,
+0
+],
+"dir": [
+1,
+0,
+0
+],
+"width": 0.2,
+"on": [
+"FWN_Endplate*"
+],
+"both": true
+},
+{
+"name": "Flap_Visa",
+"image": "visa_white",
+"center": [
+0.375,
+-0.772,
+0.3
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.55,
+-1
+],
+"width": 0.275,
+"on": [
+"FW_Flap_2*"
+],
+"both": true
+},
+{
+"name": "Flap_Red",
+"image": "word_red",
+"center": [
+-0.362,
+-1.045,
+0.21
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.12,
+-1
+],
+"width": 0.47,
+"on": [
+"FW_Main",
+"FW_Flap_1*"
+],
+"both": false,
+"split": true,
+"back": 0.12,
+"depth": 0.24,
+"jump": 0.03
+},
+{
+"name": "Flap_Bull",
+"image": "word_bull",
+"center": [
+0.362,
+-1.045,
+0.21
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.12,
+-1
+],
+"width": 0.47,
+"on": [
+"FW_Main",
+"FW_Flap_1*"
+],
+"both": false,
+"split": true,
+"back": 0.12,
+"depth": 0.24,
+"jump": 0.03
+},
+{
+"name": "Mirror_Visa",
+"image": "visa_white",
+"center": [
+0.6,
+0.985,
+0.8
+],
+"text": [
+-1,
+0,
+0
+],
+"dir": [
+0,
+0.05,
+-1
+],
+"width": 0.085,
+"on": [
+"Mirror_Shell"
+],
+"both": true,
+"depth": 0.1
+},
+{
+"name": "Visor_Oracle",
+"image": "oracle_white",
+"center": [
+0,
+1.3,
+0.753
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+1,
+-0.1
+],
+"width": 0.105,
+"on": [
+"Dr_Visor_Strip",
+"Dr_Visor"
+],
+"both": false,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Helmet_RedBull",
+"image": "redbull_word",
+"center": [
+0,
+1.36,
+0.815
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.62,
+-0.75
+],
+"width": 0.085,
+"on": [
+"Dr_Helmet"
+],
+"both": false,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Rim_Gate_Front_R",
+"image": "gate_white",
+"center": [
+0.99,
+0,
+0.539
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.075,
+"on": [
+"WL_RimDisc_Front_R",
+"WL_Rim_Front_R",
+"Rear_Wheel_Cover_R"
+],
+"both": false,
+"depth": 0.14,
+"split": true,
+"jump": 0.004,
+"parent": "Spin_Front_R"
+},
+{
+"name": "Rim_Gate_Front_L",
+"image": "gate_white",
+"center": [
+-0.99,
+0,
+0.539
+],
+"text": [
+0,
+-1,
+0
+],
+"dir": [
+1,
+0,
+0
+],
+"width": 0.075,
+"on": [
+"WL_RimDisc_Front_L",
+"WL_Rim_Front_L",
+"Rear_Wheel_Cover_L"
+],
+"both": false,
+"depth": 0.14,
+"split": true,
+"jump": 0.004,
+"parent": "Spin_Front_L"
+},
+{
+"name": "Rim_Gate_Rear_R",
+"image": "gate_white",
+"center": [
+0.99,
+3.4,
+0.551
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.075,
+"on": [
+"WL_RimDisc_Rear_R",
+"WL_Rim_Rear_R",
+"Rear_Wheel_Cover_R"
+],
+"both": false,
+"depth": 0.14,
+"split": true,
+"jump": 0.004,
+"parent": "Spin_Rear_R"
+},
+{
+"name": "Rim_Gate_Rear_L",
+"image": "gate_white",
+"center": [
+-0.99,
+3.4,
+0.551
+],
+"text": [
+0,
+-1,
+0
+],
+"dir": [
+1,
+0,
+0
+],
+"width": 0.075,
+"on": [
+"WL_RimDisc_Rear_L",
+"WL_Rim_Rear_L",
+"Rear_Wheel_Cover_L"
+],
+"both": false,
+"depth": 0.14,
+"split": true,
+"jump": 0.004,
+"parent": "Spin_Rear_L"
+},
+{
+"name": "HaloIn_Ava",
+"image": "avatrade_white",
+"center": [
+0.268,
+1.36,
+0.832
+],
+"text": [
+-0.12,
+-1,
+0.2
+],
+"dir": [
+0.55,
+0,
+-0.85
+],
+"width": 0.105,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.1
+},
+{
+"name": "HaloIn_FordR",
+"image": "racing_white",
+"center": [
+0.243,
+1.235,
+0.855
+],
+"text": [
+-0.35,
+-1,
+0.2
+],
+"dir": [
+0.45,
+-0.2,
+-0.85
+],
+"width": 0.07,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.1
+},
+{
+"name": "HaloIn_ATT",
+"image": "att_white",
+"center": [
+0.165,
+1.135,
+0.872
+],
+"text": [
+-0.75,
+-0.8,
+0.05
+],
+"dir": [
+0.2,
+-0.2,
+-0.95
+],
+"width": 0.06,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.1
+},
+{
+"name": "Halo_TAG",
+"image": "tagheuer_color",
+"center": [
+0.06,
+1.075,
+0.88
+],
+"text": [
+-1,
+-0.35,
+0
+],
+"dir": [
+0,
+0.1,
+-1
+],
+"width": 0.05,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.1
+},
+{
+"name": "Hump_Gate",
+"image": "gate_white",
+"center": [
+0.285,
+1.42,
+0.705
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+1,
+-0.45
+],
+"width": 0.06,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.08,
+"depth": 0.14
+},
+{
+"name": "Pillar_MyPaddock",
+"image": "mypaddock_white",
+"center": [
+0.075,
+0.86,
+0.64
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-0.6,
+0,
+-1
+],
+"width": 0.1,
+"on": [
+"Body_Skin",
+"Halo_Hoop"
+],
+"both": true,
+"split": true,
+"back": 0.08,
+"depth": 0.14
+},
+{
+"name": "Deck_RedBull",
+"image": "redbull_full",
+"center": [
+0.175,
+0.8,
+0.66
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-0.35,
+0,
+-1
+],
+"width": 0.15,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.08,
+"depth": 0.14
+},
+{
+"name": "Deck_Sun",
+"image": "redbull_sun",
+"center": [
+0,
+0.535,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.1,
+-1
+],
+"width": 0.085,
+"on": [
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_FIA",
+"image": "fia_white",
+"center": [
+0.17,
+-0.285,
+0.385
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.095,
+"on": [
+"Body_Skin",
+"Nose_Cone"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.18
+},
+{
+"name": "Nose_TipSun",
+"image": "redbull_sun",
+"center": [
+0,
+-1.135,
+0.45
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.048,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "RWEP_Can",
+"image": "redbull_can",
+"center": [
+0.5,
+4.0,
+0.665
+],
+"text": [
+0,
+-1,
+-0.36
+],
+"dir": [
+1,
+0,
+0
+],
+"width": 0.098,
+"on": [
+"RW_Endplate"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Mark_E",
+"image": "mark_e",
+"center": [
+0.215,
+1.945,
+0.705
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.8
+],
+"width": 0.058,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"split": true
+},
+{
+"name": "Mark_Tri",
+"image": "mark_tri",
+"center": [
+0.12,
+1.86,
+0.955
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.5
+],
+"width": 0.03,
+"on": [
+"Airbox"
+],
+"both": true
+},
+{
+"name": "Mark_Kill_A",
+"image": "mark_kill",
+"center": [
+0.17,
+-0.1,
+0.47
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.026,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.18
+},
+{
+"name": "Mark_Kill_B",
+"image": "mark_kill",
+"center": [
+0.17,
+-0.06,
+0.36
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.026,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.18
+},
+{
+"name": "Helmet_Heineken",
+"image": "heineken00_white",
+"center": [
+0.13,
+1.485,
+0.8
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.55
+],
+"width": 0.062,
+"on": [
+"Dr_Helmet"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.12,
+"color": "#10131C"
+},
+{
+"name": "Helmet_FordRacing",
+"image": "ford_oval",
+"center": [
+0.058,
+1.33,
+0.795
+],
+"text": [
+1,
+0.45,
+0
+],
+"dir": [
+-0.35,
+1,
+-0.45
+],
+"width": 0.03,
+"on": [
+"Dr_Helmet"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Helmet_Number",
+"image": "number_3_fin",
+"center": [
+0.105,
+1.425,
+0.835
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-0.8,
+0,
+-0.75
+],
+"width": 0.055,
+"on": [
+"Dr_Helmet"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Helmet_Stars",
+"image": "stars4",
+"center": [
+0,
+1.455,
+0.9
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+0,
+0,
+-1
+],
+"width": 0.078,
+"on": [
+"Dr_Helmet"
+],
+"both": false,
+"back": 0.08,
+"depth": 0.16
+},
+{
+"name": "RWEP_Mobil1",
+"image": "mobil1_color",
+"center": [
+0.6,
+3.915,
+0.832
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.49,
+"on": [
+"RW_Endplate"
+],
+"both": true
+},
+{
+"name": "RWEP_Heineken",
+"image": "heineken00_white",
+"center": [
+0.56,
+3.945,
+0.535
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0.25
+],
+"width": 0.185,
+"on": [
+"RW_Endplate"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "RW_Gate",
+"image": "gate_white",
+"center": [
+0,
+3.925,
+0.885
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.75,
+-1
+],
+"width": 0.9,
+"on": [
+"RW_Flap_1*",
+"RW_Flap_2*",
+"RW_Main*"
+],
+"both": false,
+"split": true,
+"back": 0.12,
+"depth": 0.25,
+"jump": 0.05
+},
+{
+"name": "RW_Oracle_Rear",
+"image": "oracle_white",
+"center": [
+0,
+4.05,
+0.842
+],
+"text": [
+-1,
+0,
+0
+],
+"dir": [
+0,
+-1,
+0.55
+],
+"width": 1.0,
+"on": [
+"RW_Flap_1*",
+"RW_Flap_2*"
+],
+"both": false,
+"split": true,
+"back": 0.12,
+"depth": 0.25,
+"jump": 0.05
+}
+]

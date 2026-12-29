@@ -8,6 +8,8 @@ shape.json：
  "rear": [{"y": 2.04, "seam": 0.72, "pts": [[x,z], ...]}, ...],  发动机盖起点 → 车尾，外轮廓含发动机盖
  "smooth": 0.02
 }
+每站可选 "side": [x,z]（侧面最外处）和 "shoulder": [x,z]（肩或脊线）：有尖脊、水槽、上唇前伸这类形状时一定要写，
+否则自动识别会在相邻两站认到不同的地方，曲面会拧。"soft": 磨圆半径，尖脊用 0.003。
 pts 是外轮廓上量到的点，从底部中线（x=0）走到顶部中线（x=0），8–20 个，拐弯处多给点。只画左半边。
 """
 import numpy as np
@@ -15,8 +17,8 @@ import numpy as np
 from .common import F1Error, add_mesh, grid_faces
 from .mathx import pchip, smooth
 
-NB, NC = 168, 60
-IDX = (0, 38, 72, 108, 140, NB - 1)                             # 底中、底角、最宽、肩、分缝、顶中
+NB, NC = 218, 72
+IDX = (0, 40, 80, 126, 186, NB - 1)                             # 底中、底角、最宽、肩、分缝、顶中
 
 
 def curve(pts, n=600, soft=.006):
@@ -53,17 +55,26 @@ def resample(c, n):
     return np.stack([np.interp(t, L, c[:, k]) for k in range(c.shape[1])], 1)
 
 
-def marks(c, seam=None, seam_x=None):
+def marks(c, seam=None, seam_x=None, side=None, shoulder=None):
     z = c[:, 1]
+    near = lambda q, a: a + int(np.argmin(((c[a:] - np.asarray(q, float)) ** 2).sum(1)))
     lo = int(np.argmax(c[:, 0] * .77 - z * .64))
     sd = lo + int(np.argmax(np.where(z[lo:] > z.min() + .22 * np.ptp(z), c[lo:, 0], -1)))
-    if seam is not None:
+    if side is not None:
+        sd = near(side, 4)
+        lo = min(lo, sd - 4)
+    h = near(shoulder, sd + 4) if shoulder is not None else None
+    if seam is not None and h is not None:
+        k = h + int(np.argmax(z[h:] >= seam))
+    elif seam is not None:
         k = sd + int(np.argmax(z[sd:] >= seam))
     else:
         t = sd + int(np.argmax(c[sd:, 0] * .6 + z[sd:] * .8))
         w = seam_x if seam_x is not None and seam_x < .8 * c[t, 0] else .6 * c[t, 0]
         k = t + int(np.argmax(c[t:, 0] <= w))
-    tp = sd + int(np.argmax(c[sd:k + 1, 0] * .6 + z[sd:k + 1] * .8))
+    if h is not None and k <= h:
+        k = min(len(c) - 5, h + int(np.argmax(c[h:, 0] <= .6 * c[h, 0])))
+    tp = h if h is not None else sd + int(np.argmax(c[sd:k + 1, 0] * .6 + z[sd:k + 1] * .8))
     m = [0, lo, sd, tp, k, len(c) - 1]
     for i in range(1, 6):                                        # 保证严格递增
         m[i] = max(m[i], m[i - 1] + 4)
@@ -93,15 +104,15 @@ class Shell:
                 raise F1Error("y=%.2f 的截面要从 x=0 开始、到 x=0 结束" % s["y"])
             if p[0, 1] >= p[-1, 1]:
                 raise F1Error("y=%.2f 的截面顺序反了：先底部，后顶部" % s["y"])
-        cb = [curve(s["pts"]) for s in B]
-        cr = [curve(s["pts"]) for s in R]
+        cb = [curve(s["pts"], soft=s.get("soft", .006)) for s in B]
+        cr = [curve(s["pts"], soft=s.get("soft", .006)) for s in R]
         for s, c in zip(R, cr):
             if not c[0, 1] < s["seam"] < c[-1, 1]:
                 raise F1Error("y=%.2f 的 seam 不在截面高度范围内" % s["y"])
-        kb = [indexed(c, marks(c, seam_x=sp.get("seam_x"))) for c in cb]
+        kb = [indexed(c, marks(c, seam_x=sp.get("seam_x"), side=s.get("side"), shoulder=s.get("shoulder"))) for s, c in zip(B, cb)]
         kr, cov = [], []
         for s, c in zip(R, cr):
-            m = marks(c, seam=s["seam"])
+            m = marks(c, seam=s["seam"], side=s.get("side"), shoulder=s.get("shoulder"))
             g = indexed(c, m)
             k = IDX[4]
             up = c[m[4]:]

@@ -1,0 +1,181 @@
+{
+ "unique": [
+  "侧箱上的锋利脊线，从肩部一直斜到底板，内侧是深槽",
+  "进气口藏在前伸的上唇下面，下唇靠后，外低内高",
+  "发动机盖上一整头红牛，黄色进气箱配黑色背脊",
+  "尾翼襟翼翻转方向和别家相反，中间有外露的作动器"
+ ],
+ "nose": {
+  "_看什么": "鼻锥：尖端宽窄高低、和前翼怎么连、下表面形状",
+  "see": "鼻锥细长下垂，尖端扁宽，两根短支架接主翼；两侧各伸出一个黑色圆柱形摄像头",
+  "from": [
+   "front_close_zandvoort.jpg",
+   "side_nose_austria.jpg"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "front_wing": {
+  "_看什么": "前翼：几片、内端怎么收、哪几片可动、端板和脚板形状",
+  "see": "主翼加两片襟翼，两片襟翼可动；端板前缘圆弧、上缘往后抬，外侧中部横着一片小翼，脚板卷成隧道形",
+  "from": [
+   "front_close_zandvoort.jpg",
+   "fw_endplate_vegas.png"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "front_suspension": {
+  "_看什么": "前悬挂：推杆还是拉杆、上下叉臂的高低和前后倾斜",
+  "see": "推杆；上叉臂内端高，几乎到车身上沿，前高后低",
+  "from": [
+   "cockpit_zandvoort.jpg",
+   "front_close_zandvoort.jpg"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "sidepod_inlet": {
+  "_看什么": "侧箱进气口：横的还是竖的、上唇下唇谁更靠前、宽高比、离座舱多远、有没有第二个开口",
+  "see": "开口缩在一片往前伸的上唇下面，扁宽、外侧低内侧高，下唇明显靠后；和奔驰的完全不是一种",
+  "from": [
+   "mid_high_austria.jpg",
+   "podside_baku_c.png",
+   "cockpit_zandvoort.jpg"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "undercut": {
+  "_看什么": "侧箱前下方掏空：多深、从哪里开始、往后怎么收",
+  "see": "掏空很深，从进气口下沿一直收到底板，前段是整面碳纤维直壁",
+  "from": [
+   "side_mid_austria.jpg",
+   "podside_baku_c.png"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "sidepod_body": {
+  "_看什么": "侧箱上表面：下洗坡道、平肩还是水槽、收腰位置、尾段粗细",
+  "see": "上表面有一条锋利的脊线从肩部斜降到底板后部，脊线内侧是一条深槽，外壁近乎垂直",
+  "from": [
+   "podside_baku_c.png",
+   "pod_rear45_baku_c.png"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "cooling_exits": {
+  "_看什么": "散热口：叶片还是开孔、在哪里、几片、朝向",
+  "see": "发动机盖下方 8 片竖百叶，前面一道碳纤维竖槽，主出口在车尾排气管周围",
+  "from": [
+   "side_cover_austria.jpg",
+   "podside_miami.png"
+  ],
+  "sure": "大概",
+  "plan": ""
+ },
+ "engine_cover": {
+  "_看什么": "发动机盖：脊线高低、肩部宽窄、和侧箱怎么过渡",
+  "see": "脊线从进气箱往后几乎直线下降，肩部窄，和侧箱之间有明显的台阶",
+  "from": [
+   "side_cover_austria.jpg",
+   "side_austria.png"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "fin": {
+  "_看什么": "背鳍：起点、上缘走向、后缘形状；没有就写没有",
+  "see": "背鳍从进气箱后起，上缘平直，后缘接近竖直，车号贴在尾端",
+  "from": [
+   "side_cover_austria.jpg",
+   "side_rear_austria.jpg"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "airbox": {
+  "_看什么": "进气箱：口的形状、内部分几格、防滚架支柱几条、怎么落到车身",
+  "see": "近似圆角三角形的大口，里面 V 形隔板分三格；两侧各有一个黑色杏仁形小进气口，底部两侧开孔",
+  "from": [
+   "side_cover_austria.jpg",
+   "front45b_zandvoort.png"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "halo": {
+  "_看什么": "Halo 整流：顶面导流片、和车身的过渡",
+  "see": "Halo 后腿早早埋进车身隆起，巴库版在后腿旁加了两片小导流片",
+  "from": [
+   "mid_high_austria.jpg",
+   "podside_baku_c.png"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "mirrors": {
+  "_看什么": "后视镜：外形、支架几根、连到哪里",
+  "see": "扁长碳纤维外壳，一根横杆连座舱边，一根斜支架连侧箱上唇",
+  "from": [
+   "cockpit_zandvoort.jpg",
+   "mid_high_austria.jpg"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "floor": {
+  "_看什么": "底板：边缘卷曲、切口、前部导流板的层数和形状",
+  "see": "前部三层横板加一块竖板，钛合金叉形支架拉住；底板后缘多道切口和开孔",
+  "from": [
+   "side_mid_austria.jpg",
+   "floor_edge_baku.png",
+   "floor_rear_baku.png"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ },
+ "diffuser": {
+  "_看什么": "扩散器和车尾：出口形状、尾灯、碰撞结构",
+  "see": "碰撞结构细长，末端方形尾灯带荧光黄框；扩散器竖隔板两侧各两片",
+  "from": [
+   "rear_miami.png",
+   "rear45_melbourne.png"
+  ],
+  "sure": "大概",
+  "plan": ""
+ },
+ "rear_wing": {
+  "_看什么": "尾翼：几片、端板轮廓、支架单还是双、直道模式怎么动",
+  "see": "一片主翼加两片襟翼，双支柱，中间有作动器和连杆；直道模式襟翼整片翻转，方向和法拉利相反",
+  "from": [
+   "side_rear_austria.jpg",
+   "rear_miami.png"
+  ],
+  "sure": "大概",
+  "plan": ""
+ },
+ "rear_suspension": {
+  "_看什么": "后悬挂：推杆还是拉杆、叉臂位置",
+  "see": "推杆；上下叉臂包在碳纤维整流罩里，半轴也有整流罩",
+  "from": [
+   "floor_rear_baku.png",
+   "pod_rear45_baku_c.png"
+  ],
+  "sure": "大概",
+  "plan": ""
+ },
+ "livery": {
+  "_看什么": "涂装：底色、色块走向、哪里露碳、哑光还是亮光",
+  "see": "亮光深蓝金属底带方块暗纹，鼻尖和进气箱黄色，背脊黑，车身下半和收腰内侧露碳",
+  "from": [
+   "side_austria.png",
+   "podside_baku_c.png",
+   "front_close_zandvoort.jpg"
+  ],
+  "sure": "清楚",
+  "plan": ""
+ }
+}

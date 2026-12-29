@@ -34,3 +34,10 @@ angle 填 side / top / front / rear / front45 / rear45 / cockpit / pod / floor /
 
 ## 搜索词示例
 `RB22 sidepod inlet detail Abu Dhabi`、`RB22 floor edge`、`2026 F1 tech gallery <分站>`、`<车型> side view hi-res`、`<车型> rear wing pylon`、`<车型> front suspension pushrod pullrod`。
+
+## 容易漏的（RB22 实测踩过）
+- **赛季末还会升级**。最后几站的 FIA 文件都要看；有的新零件装过又拆掉（RB22 的翻转尾翼中途撤过一次），要确认目标分站装没装。
+- **分站专属装饰**：收官站、主场站常有特别标志、特别头盔。查车队新闻和赞助商新闻。
+- **发布会展车外形常常是假的**，只能看涂装。
+- **车手头盔单独查**：赛季款、当站特别款分开。只做配色、车号、主标志；车手个人的图案不复刻，悼念类贴纸不做。
+- 网页图片下载不了时，可以打开图片原图页截图；网站拒绝访问就换来源，不要绕。

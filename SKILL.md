@@ -58,5 +58,6 @@ scripts/f1kit/           工具包
 library/                 通用部件库（分卷，第一次用时自动拼接）、规则数值、零件分组
 cars/_template/          新车模板
 cars/demo_scratch/       虚构车，从零建模的完整写法，照着学格式，不要照抄形状
+cars/redbull_rb22_2026/   RB22 样例（按本流程从零做成，最完整，先看这台）
 cars/mercedes_w17_2026/  W17 样例（早期流程手工建成，零件存在 own_parts.blend，只属于它自己）
 ```

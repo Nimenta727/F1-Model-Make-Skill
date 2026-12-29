@@ -129,6 +129,26 @@ def fin(sp, surf):
     add_mesh("Dorsal_Fin_Edge", V, F, mats[1])
 
 
+def join_cutters(o, keep=("Cavity_Cutter",)):
+    """进气口、百叶、出气口的刀具并成一个，只切一次。一刀接一刀切，前一刀留下的碎边会让后一刀失败。"""
+    import bpy
+    from .common import add_mesh
+    M = [m for m in o.modifiers if m.type == "BOOLEAN" and m.object and m.name not in keep]
+    if len(M) < 2:
+        return
+    V, F = [], []
+    for m in M:
+        c, k = m.object, len(V)
+        V += [tuple(c.matrix_world @ v.co) for v in c.data.vertices]
+        F += [tuple(k + i for i in f.vertices) for f in c.data.polygons]
+        o.modifiers.remove(m)
+        bpy.data.objects.remove(c)
+    c = add_mesh("Openings_Cutter", V, F, "LV_Carbon", smooth=False)
+    c.hide_render = c.hide_viewport = True
+    m = o.modifiers.new("Openings", "BOOLEAN")
+    m.object, m.solver = c, "EXACT"
+
+
 def solid(o):
     """布尔开孔有时会把整块车身算没。逐个检查，坏了就换算法；都不行就报错，不让坏结果存下来。"""
     import bpy
@@ -145,10 +165,9 @@ def solid(o):
         m.show_viewport = False
     for m in B:
         m.show_viewport = True
-        for sv, slf in (("EXACT", False), ("EXACT", True), ("MANIFOLD", False), ("FLOAT", False)):
-            m.solver = sv
-            if sv == "EXACT":
-                m.use_self = slf
+        m.solver = "EXACT"
+        for dy, dz in ((0, 0), (.0004, .0003), (-.0007, .0005), (.0011, -.0006), (-.0015, -.0009), (.0019, .0013), (.0006, -.0017)):   # 先把刀具挪一两毫米再试；不开“自相交”，会占光内存
+            m.object.location.y, m.object.location.z = dy, dz
             if good():
                 break
         else:
@@ -254,8 +273,8 @@ PAL = {"primary": [("LV_Body", "Mix.003", "B"), ("LV_Nose", "Mix.003", "B"), ("L
        "helmet": [("Dr_Helmet", "Mix.002", "A"), ("Dr_Helmet", "Mix.002", "B")],
        "suit": [("Dr_Suit", "Mix.001", "A"), ("Dr_Suit", "Mix.001", "B")],
        "boots": [("Dr_Boot", "Mix.001", "B")],
-       "gloves": [("Dr_Glove", "Mix", "B"), ("Dr_Glove", "Mix.001", "A"), ("Dr_Glove", "Mix.001", "B")],
-       "tyre_band": [("WL_Sidewall", "Mix.001", "A"), ("WL_Sidewall", "Mix.001", "B")]}
+       "gloves": [("Dr_Glove", "Mix", "A"), ("Dr_Glove", "Mix", "B"), ("Dr_Glove", "Mix.001", "A"), ("Dr_Glove", "Mix.001", "B")],
+       "tyre_band": [(m, "Mix.001", k) for m in ("WL_Sidewall", "WL_Sidewall_L") for k in "AB"]}
 
 
 def palette(sp):
@@ -281,6 +300,24 @@ def palette(sp):
             s = [i for i in n.inputs if i.name == sock and i.type == "RGBA"][0]
             k = 1.15 if (key in ("helmet", "suit", "gloves", "tyre_band") and sock == "B") else 1.
             s.default_value = (*[min(1, v * k) for v in rgb], 1)
+
+
+def look(sp):
+    """显示方式。默认 Khronos PBR Neutral：红、黄、蓝不会被冲淡，和真车照片更接近；旧版 Blender 没有时退回 Filmic。"""
+    import bpy
+    sp = sp or {}
+    v = bpy.context.scene.view_settings
+    for t, e in ((sp.get("transform", "Khronos PBR Neutral"), sp.get("exposure", -.8)), ("Filmic", -.2)):
+        try:
+            v.view_transform = t
+        except TypeError:
+            continue
+        v.exposure = e
+        try:
+            v.look = sp.get("look", "None") if t == sp.get("transform") else "None"
+        except TypeError:
+            pass
+        return
 
 
 def tyres(sp, car):

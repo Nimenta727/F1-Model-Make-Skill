@@ -96,5 +96,10 @@
    ]
   ],
   "rear_bottom_y": 3.26
+ },
+ "view": {
+  "transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": -0.15
  }
 }

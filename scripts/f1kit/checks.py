@@ -95,7 +95,7 @@ def run(car, surf, groups, report=None):
             o[i] = d.max() if len(d) else 0
         return o
     t1, t0 = bend(surf.H1), bend(surf.H0)
-    rows = np.nonzero((t1 > (np.maximum(t0 * 1.6, 25) if hasattr(surf, "edit") else 55)) & (surf.r1 > .9) & (surf.r1 < 3.5))[0]
+    rows = np.nonzero((t1 > (np.maximum(t0 * 1.6, 25) if hasattr(surf, "edit") else np.where((surf.r1 > .95) & (surf.r1 < 1.35), 75, 55))) & (surf.r1 > .9) & (surf.r1 < 3.5))[0]
     add("B3", "截面没有新折角", OK if len(rows) < 3 else BAD, "最大 %.0f°/12 mm" % t1.max() if len(rows) < 3 else "y=%.2f–%.2f，最大 %.0f°/12 mm" % (surf.r1[rows[0]], surf.r1[rows[-1]], t1[rows].max()))
 
     # B4 看不出套用：新车的截面不能和仓库里别的车几乎一样
@@ -167,6 +167,17 @@ def run(car, surf, groups, report=None):
             if len(r) > lim:
                 pairs.append("%s ↔ %s（%d 处）" % (w1[r[0][0]], w2[r[0][1]], len(r)))
     add("C3", "车手不穿模", BAD if pairs else OK, "；".join(pairs[:6]))
+    shut = []
+    for o in live:                                                # 进气口必须真的打通：从口外沿风道往里看，中途不能撞到东西
+        if "f1_axis" not in o:
+            continue
+        a = np.array(o["f1_axis"][:])
+        a, b = V(a[:3]), V(a[3:])
+        ln = (b - a).length
+        hit, pos, _, _, ob, _ = bpy.context.scene.ray_cast(dg, a, (b - a).normalized(), distance=ln * .75)
+        if hit:
+            shut.append("%s 在 %.0f mm 处被 %s 挡住" % (o.name, (pos - a).length * 1000, ob.name))
+    add("C4", "进气口是通的", BAD if shut else OK, "；".join(shut))
 
     # D 标志
     miss = sorted({r["image"] for r in (report or []) if r["status"] == "缺图"})

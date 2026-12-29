@@ -20,6 +20,21 @@
 
 工具不够用时，在车的文件夹里写 `parts.py`，提供 `build(ctx)`，程序会自动调用。
 
+## 细节零件（RB22 起新增）
+| type | 用来做 | 必填 | 常用选填 |
+|---|---|---|---|
+| `vents` | 一排散热百叶 | `name`、`quad` 开口四角 [前下,前上,后上,后下]、`count` | `depth`、`gap` |
+| `exitduct` | 嵌进车身的出气口 | `name`、`outline` | `depth`、`power` 斜坡弯度 |
+| `patch` | 贴着车身的盖板、补片、圆形检修盖 | `name`、`outline` 或 `circle` | `lift`、`edge`、`fill` |
+| `lathe` | 轮盖、轮圈色环、轮心圈 | `name`、`center`、`profile` | `slots`、`parent` |
+| `studs` | 指定位置的螺钉头 | `name`、`at` | `axis`、`size` |
+
+`mat` 可以写成 `{"color","finish","pattern","fade"}`：finish 有 gloss / metal / satin / matte；`pattern` 是方块暗纹；`fade` 做上下两色，`inner` 是朝内那面的颜色。
+
+**出气口必须是真的凹进去的开口**，不能在表面贴细条冒充。先放大照片看清：开口外形、几片、叶片是凸出还是齐平、哪一边深哪一边浅。
+
+**小零件清单**（照片里有就做，没有就不加）：检修盖和分缝、成排螺钉、导流板金属支架、尾翼支柱底座和连杆、翼片间小支架、端板尾灯、轮盖（前后常常不一样）、轮圈色环、轮心圈、进气箱侧面小进气口、拉索、安全标记（E、高压三角、断电开关）。
+
 ## 命名
 检查靠名字认零件，要用这些开头：`FW_`（前翼片，襟翼含 Flap）、`FWN_Endplate`、`FWN_Pylon`、`RW_Main`、`RW_Flap`、`RW_Endplate`、`RW_Pylon`、`Inlet_`、`Roll_Hoop_Leg`、`Mirror_Shell`、`Mirror_Stay`、`Floor_`、`BB_`（导流板）、`Diffuser_`、`Seam_`、`Body_Fastener`。
 
