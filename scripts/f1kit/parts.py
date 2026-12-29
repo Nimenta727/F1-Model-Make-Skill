@@ -116,8 +116,9 @@ def fin(sp, surf):
         g = .0052 * (1 - .55 * v) * min(1, .25 + 8 * min(u, 1 - u)) + .0135 * max(0, 1 - v / .15) ** 2.6 * min(1, 5 * u) * (1 - .35 * u)
         return np.array([g, y, a + (b - a) * v])
     mats = ["LV_Black", "LV_Black"]
-    add_mesh("Dorsal_Fin_New", [f(i / 120, j / 40) for i in range(121) for j in range(41)], grid_faces(120, 40), mats[0], mirror=True)
-    E = [f(i / 120, 1) for i in range(3, 121)] + [f(1, 1 - i / 40) for i in range(1, 41)]
+    n = 480 if len(top) > 8 else 120                              # 上缘有台阶（锯齿）时加密，台阶才立得起来
+    add_mesh("Dorsal_Fin_New", [f(i / n, j / 40) for i in range(n + 1) for j in range(41)], grid_faces(n, 40), mats[0], mirror=True)
+    E = [f(i / n, 1) for i in range(3, n + 1)] + [f(1, 1 - i / 40) for i in range(1, 41)]
     V = []
     for i, e in enumerate(E):                                     # 边缘细圆条
         d = E[min(i + 1, len(E) - 1)] - E[max(i - 1, 0)]
@@ -174,11 +175,44 @@ def solid(o):
             raise F1Error("在 %s 上开孔失败：%s。检查叶片位置有没有超出车身，或曲面有没有折叠" % (o.name, m.name))
 
 
+def shingle(body, surf, T, B, n, H, bulge):
+    """把车身面板一片片抬成瓦片：从前一道缝到这一道缝，高度由 0 慢慢升到 H，过缝就落回去。"""
+    A = verts(body.data)
+    lo, hi = min(T[:, 1].min(), B[:, 1].min()), max(T[:, 1].max(), B[:, 1].max())
+    pitch = (T[1, 0] - T[0, 0]) / (n - 1)
+    s = np.abs(A[:, 0]) > .06
+    s &= (A[:, 1] > T[0, 0] - 1.6 * pitch) & (A[:, 1] < max(T[1, 0], B[1, 0]) + .1) & (A[:, 2] > lo - .05) & (A[:, 2] < hi + .05)
+    D = np.zeros_like(A)
+    for i in np.nonzero(s)[0]:
+        x, y, z = A[i]
+        p, q = surf.at(y, z)
+        if abs(p[0] - abs(x)) > .02:                             # 只动外表面
+            continue
+        k = []
+        for j in range(n):                                       # 这个高度上每道缝的 y
+            t = j / (n - 1)
+            a, b = T[0] * (1 - t) + T[1] * t, B[0] * (1 - t) + B[1] * t
+            u = float(np.clip((z - a[1]) / (b[1] - a[1]), 0, 1))
+            k.append(a[0] * (1 - u) + b[0] * u + bulge * float(ease(u / .3) * (1 - ease((u - .3) / .62))))
+        k = np.array([k[0] - pitch] + k)
+        j = int(np.searchsorted(k, y))
+        if j == 0 or j > n:
+            continue
+        r = (y - k[j - 1]) / (k[j] - k[j - 1])
+        t = (j - 1) / max(n - 1, 1)
+        za, zb = T[0, 1] * (1 - t) + T[1, 1] * t, B[0, 1] * (1 - t) + B[1, 1] * t
+        u = (za - z) / (za - zb)
+        e = float(ease(np.clip(u / .16, 0, 1)) * ease(np.clip((1 - u) / .30, 0, 1)))
+        D[i] = q * [np.sign(x), 1, 1] * H * e * r ** 1.4
+    set_verts(own(body), A + D)
+
+
 def louvres(sp, surf, tag="Rear"):
     """在侧箱上重做一组散热叶片：先开真槽，再立叶片。
 
     sp：count 片数；top / bottom：首末两片上端、下端的 [y, z]；height 叶高；bulge 中段往后鼓多少；
-    lean 叶片外缘往后倒多少；slot 开槽占叶片长度的 [起, 止]；style: "blade" 立式 | "none" 只删除不重做。
+    lean 叶片外缘往后倒多少；slot 开槽占叶片长度的 [起, 止]；style: "blade" 立式 | "shingle" 瓦片式 | "none" 只删除不重做。
+    瓦片式：每片是一整块车身面板，后缘翘起 height，后面一道窄缝（gap 宽）；车漆和标志跟着面板走，不另做叶片。
     """
     import bpy
     O = bpy.data.objects
@@ -199,6 +233,9 @@ def louvres(sp, surf, tag="Rear"):
     s0, s1 = sp.get("slot", [.08, .68])
     pitch = abs(T[1, 0] - T[0, 0]) / (n - 1)
     w = max(.006, pitch - .0195)
+    if sp.get("style") == "shingle":
+        w = sp.get("gap", .014)
+        shingle(body, surf, T, B, n, H, bulge)
 
     def path(i, u):
         t = i / (n - 1)
@@ -208,7 +245,9 @@ def louvres(sp, surf, tag="Rear"):
     cut_v, cut_f = [], []
     for i in range(n):
         V = []
-        for a in range(nu + 1):
+        if sp.get("style") == "shingle":
+            nu = 0
+        for a in range(nu + 1 if nu else 0):
             u = a / nu
             y, z = path(i, u)
             p, nn = surf.at(y, min(z, surf.seam_z(y) - .004))
@@ -216,11 +255,12 @@ def louvres(sp, surf, tag="Rear"):
             for b in range(nv + 1):
                 v = b / nv
                 V.append(p + nn * (h * math.sin(v * math.pi / 2) ** 1.1 - .0022) + np.array([0, lean * min(1, u * 5 + .3) * (1 - math.cos(v * math.pi / 2)) + .004 * v, 0]))
-        add_mesh("Gill_%s_Blade_%d" % (tag, i), V, grid_faces(nu, nv), "LV_Black", mirror=True, solid=.003, bevel=.0009)
+        if V:
+            add_mesh("Gill_%s_Blade_%d" % (tag, i), V, grid_faces(nu, nv), "LV_Black", mirror=True, solid=.003, bevel=.0009)
         G = []
         for a in range(41):
             u = a / 40
-            e = max(.06, math.sqrt(max(0, 1 - max(0, (.12 - u) / .12, (u - .8) / .2) ** 2)))
+            e = max(.06, math.sqrt(max(0, 1 - max(0, (.12 - u) / .12, (u - .8) / .2) ** 2))) if sp.get("style") != "shingle" else min(1, .15 + u / .05, .15 + (1 - u) / .05)
             y, z = path(i, s0 + (s1 - s0) * u)
             for b in range(5):
                 yy = y + .0055 + w / 2 + (b / 4 - .5) * w * e

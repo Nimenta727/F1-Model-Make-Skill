@@ -1,1 +1,1836 @@
-[]
+[
+{
+"name": "Nose_Plate",
+"image": "ferrari_plate",
+"center": [
+0,
+-1.15,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.034,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_UniCredit",
+"image": "unicredit_stack",
+"center": [
+0,
+-0.926,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.17,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Genesys",
+"image": "genesys_white",
+"center": [
+0,
+-0.768,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.18,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Pirelli",
+"image": "pirelli_white",
+"center": [
+0,
+-0.686,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.188,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Whoop",
+"image": "whoop_white",
+"center": [
+0,
+-0.602,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.182,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_BingX",
+"image": "bingx_white",
+"center": [
+0,
+-0.52,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.186,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_IBM",
+"image": "ibm_white",
+"center": [
+0,
+-0.404,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.2,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Shell",
+"image": "shell_white",
+"center": [
+0,
+-0.226,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.25,
+-1
+],
+"width": 0.222,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Number",
+"image": "number_44",
+"center": [
+0,
+0.01,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.1,
+-1
+],
+"width": 0.245,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_ZYN",
+"image": "zyn_white",
+"center": [
+0,
+0.187,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.1,
+-1
+],
+"width": 0.225,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Nose_Bitdefender",
+"image": "bitdefender_white",
+"center": [
+0,
+0.3,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.1,
+-1
+],
+"width": 0.235,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "NoseSide_UniCredit",
+"image": "unicredit",
+"center": [
+0.17,
+-0.49,
+0.434
+],
+"text": [
+0,
+1,
+0.25
+],
+"dir": [
+-1,
+0,
+-0.12
+],
+"width": 0.325,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Nose_FIA",
+"image": "fia_white",
+"center": [
+0.17,
+-0.25,
+0.391
+],
+"text": [
+0,
+1,
+0.1
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.118,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Side_RichardMille",
+"image": "richardmille_white",
+"center": [
+0.26,
+0.505,
+0.562
+],
+"text": [
+0,
+1,
+0.02
+],
+"dir": [
+-1,
+0.09,
+-0.12
+],
+"width": 0.47,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Side_OMR",
+"image": "omr_white",
+"center": [
+0.26,
+0.569,
+0.466
+],
+"text": [
+0,
+1,
+0.02
+],
+"dir": [
+-1,
+0.12,
+0
+],
+"width": 0.185,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Side_Shield",
+"image": "ferrari_shield",
+"center": [
+0.32,
+0.85,
+0.592
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0.1,
+-0.1
+],
+"width": 0.098,
+"on": [
+"Body_Skin"
+],
+"both": true
+},
+{
+"name": "Mark_C_A",
+"image": "mark_c",
+"center": [
+0.18,
+-0.205,
+0.5
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.026,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Mark_C_B",
+"image": "mark_c",
+"center": [
+0.18,
+-0.17,
+0.372
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.026,
+"on": [
+"Nose_Cone",
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Deck_Ambipar",
+"image": "ambipar_white",
+"center": [
+0.318,
+1.304,
+0.74
+],
+"text": [
+0,
+-1,
+0
+],
+"dir": [
+0.06,
+0,
+-1
+],
+"width": 0.15,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2,
+"color": "#1A1A1C"
+},
+{
+"name": "Deck_Peroni",
+"image": "peroni_white",
+"center": [
+0.115,
+0.76,
+0.8
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+0,
+0,
+-1
+],
+"width": 0.15,
+"on": [
+"Body_Skin"
+],
+"both": false,
+"back": 0.1,
+"depth": 0.2,
+"color": "#16181E"
+},
+{
+"name": "Pod_Puma",
+"image": "puma_white",
+"center": [
+0.78,
+1.382,
+0.556
+],
+"text": [
+0,
+1,
+-0.02
+],
+"dir": [
+-1,
+0,
+-0.1
+],
+"width": 0.112,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.12,
+"depth": 0.32,
+"jump": 0.06
+},
+{
+"name": "Pod_Shell",
+"image": "shell_white",
+"center": [
+0.8,
+1.715,
+0.436
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.05
+],
+"width": 0.292,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.12,
+"depth": 0.34,
+"jump": 0.06
+},
+{
+"name": "Pod_CEVA",
+"image": "ceva_white",
+"center": [
+0.76,
+2.235,
+0.373
+],
+"text": [
+0,
+1,
+-0.01
+],
+"dir": [
+-1,
+0.06,
+-0.1
+],
+"width": 0.345,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.12,
+"depth": 0.32,
+"jump": 0.06
+},
+{
+"name": "Pod_ZYN",
+"image": "zyn_red",
+"center": [
+0.345,
+1.678,
+0.672
+],
+"text": [
+0,
+1,
+0.02
+],
+"dir": [
+-1,
+0,
+-0.35
+],
+"width": 0.158,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.08,
+"depth": 0.16
+},
+{
+"name": "Pod_IBM",
+"image": "ibm_black",
+"center": [
+0.4,
+1.95,
+0.668
+],
+"text": [
+0,
+1,
+0.02
+],
+"dir": [
+-1,
+0,
+-0.4
+],
+"width": 0.19,
+"on": [
+"Body_Skin",
+"Engine_Cover",
+"Airbox"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2,
+"split": true,
+"color": "#0A0B0F"
+},
+{
+"name": "Rear_UniCredit",
+"image": "unicredit",
+"center": [
+0.42,
+2.877,
+0.582
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.35
+],
+"width": 0.52,
+"on": [
+"Body_Skin",
+"Engine_Cover",
+"Airbox"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.3,
+"split": true,
+"jump": 0.05
+},
+{
+"name": "Cover_HP",
+"image": "hp",
+"center": [
+0.13,
+2.354,
+0.862
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.22
+],
+"width": 0.284,
+"on": [
+"Body_Skin",
+"Engine_Cover",
+"Airbox",
+"Dorsal_Fin_New"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2,
+"split": true,
+"jump": 0.06
+},
+{
+"name": "Fin_44",
+"image": "number_44",
+"center": [
+0.06,
+3.061,
+0.765
+],
+"text": [
+0,
+1,
+0.03
+],
+"dir": [
+-1,
+0,
+-0.08
+],
+"width": 0.372,
+"on": [
+"Dorsal_Fin_New",
+"Engine_Cover",
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2,
+"split": true,
+"jump": 0.05
+},
+{
+"name": "Airbox_ZCG",
+"image": "zcg_black",
+"center": [
+0.14,
+1.911,
+0.982
+],
+"text": [
+0,
+1,
+0.02
+],
+"dir": [
+-1,
+0,
+-0.45
+],
+"width": 0.126,
+"on": [
+"Airbox"
+],
+"both": true,
+"back": 0.08,
+"depth": 0.16
+},
+{
+"name": "Cover_ShellSmall",
+"image": "shell_plain",
+"center": [
+0.2,
+2.044,
+0.779
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.2
+],
+"width": 0.056,
+"on": [
+"Body_Skin",
+"Engine_Cover",
+"Airbox"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Mark_Tri",
+"image": "mark_tri",
+"center": [
+0.1,
+1.826,
+0.998
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.55
+],
+"width": 0.026,
+"on": [
+"Airbox"
+],
+"both": true,
+"back": 0.08,
+"depth": 0.16
+},
+{
+"name": "Mark_E",
+"image": "mark_e",
+"center": [
+0.14,
+1.904,
+0.806
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.12
+],
+"width": 0.062,
+"on": [
+"Airbox_Window_Plate"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "EP_UniCredit",
+"image": "unicredit",
+"center": [
+0.74,
+-0.612,
+0.303
+],
+"text": [
+0,
+1,
+0.03
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.318,
+"on": [
+"FWN_Endplate*"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "EP_Tricolore",
+"image": "tricolore",
+"center": [
+0.74,
+-0.719,
+0.144
+],
+"text": [
+0,
+1,
+0.022
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.5,
+"on": [
+"FWN_Endplate*"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Flap_HP_L",
+"image": "hp_ring",
+"center": [
+0.372,
+-0.775,
+0.35
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.35,
+-1
+],
+"width": 0.112,
+"on": [
+"FW_Flap_2*"
+],
+"both": false,
+"back": 0.1,
+"depth": 0.24
+},
+{
+"name": "Flap_VP_L",
+"image": "vpower_white",
+"center": [
+0.405,
+-0.925,
+0.3
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.22,
+-1
+],
+"width": 0.235,
+"on": [
+"FW_Flap_1*"
+],
+"both": false,
+"back": 0.12,
+"depth": 0.24
+},
+{
+"name": "Flap_Shell_L",
+"image": "shell_plain",
+"center": [
+0.252,
+-0.93,
+0.3
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.22,
+-1
+],
+"width": 0.044,
+"on": [
+"FW_Flap_1*"
+],
+"both": false,
+"back": 0.12,
+"depth": 0.24
+},
+{
+"name": "Main_RayBan_L",
+"image": "rayban_white",
+"center": [
+0.36,
+-1.085,
+0.3
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.12,
+-1
+],
+"width": 0.155,
+"on": [
+"FW_Main"
+],
+"both": false,
+"back": 0.15,
+"depth": 0.26
+},
+{
+"name": "Flap_HP_R",
+"image": "hp_ring",
+"center": [
+-0.372,
+-0.775,
+0.35
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.35,
+-1
+],
+"width": 0.112,
+"on": [
+"FW_Flap_2*"
+],
+"both": false,
+"back": 0.1,
+"depth": 0.24
+},
+{
+"name": "Flap_VP_R",
+"image": "vpower_white",
+"center": [
+-0.405,
+-0.925,
+0.3
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.22,
+-1
+],
+"width": 0.235,
+"on": [
+"FW_Flap_1*"
+],
+"both": false,
+"back": 0.12,
+"depth": 0.24
+},
+{
+"name": "Flap_Shell_R",
+"image": "shell_plain",
+"center": [
+-0.558,
+-0.93,
+0.3
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.22,
+-1
+],
+"width": 0.044,
+"on": [
+"FW_Flap_1*"
+],
+"both": false,
+"back": 0.12,
+"depth": 0.24
+},
+{
+"name": "Main_RayBan_R",
+"image": "rayban_white",
+"center": [
+-0.36,
+-1.085,
+0.3
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.12,
+-1
+],
+"width": 0.155,
+"on": [
+"FW_Main"
+],
+"both": false,
+"back": 0.15,
+"depth": 0.26
+},
+{
+"name": "RWEP_Shell",
+"image": "shell_white",
+"center": [
+0.64,
+3.716,
+0.822
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.076,
+"on": [
+"RW_Endplate"
+],
+"both": true
+},
+{
+"name": "RWEP_VPower",
+"image": "vpower_white",
+"center": [
+0.64,
+3.93,
+0.82
+],
+"text": [
+0,
+1,
+0.02
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.33,
+"on": [
+"RW_Endplate"
+],
+"both": true
+},
+{
+"name": "RWEP_Peroni",
+"image": "peroni_white",
+"center": [
+0.62,
+3.895,
+0.68
+],
+"text": [
+0,
+1,
+0.02
+],
+"dir": [
+-1,
+0,
+0.1
+],
+"width": 0.29,
+"on": [
+"RW_Endplate"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2,
+"color": "#B9BBBE"
+},
+{
+"name": "RWEP_Tricolore",
+"image": "tricolore",
+"center": [
+0.64,
+3.874,
+0.8955
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.49,
+"on": [
+"RW_Endplate"
+],
+"both": true
+},
+{
+"name": "RW_HP_L",
+"image": "hp_ring",
+"center": [
+0.345,
+3.965,
+0.98
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.35,
+-1
+],
+"width": 0.15,
+"on": [
+"RW_Flap_1*",
+"RW_Flap_2*"
+],
+"both": false,
+"split": true,
+"back": 0.12,
+"depth": 0.25,
+"jump": 0.05
+},
+{
+"name": "RW_HP_R",
+"image": "hp_ring",
+"center": [
+-0.345,
+3.965,
+0.98
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.35,
+-1
+],
+"width": 0.15,
+"on": [
+"RW_Flap_1*",
+"RW_Flap_2*"
+],
+"both": false,
+"split": true,
+"back": 0.12,
+"depth": 0.25,
+"jump": 0.05
+},
+{
+"name": "BB_Ambipar",
+"image": "ambipar_white",
+"center": [
+0.9,
+1.01,
+0.166
+],
+"text": [
+0,
+1,
+0.1
+],
+"dir": [
+-1,
+0,
+0
+],
+"width": 0.262,
+"on": [
+"BB_Board_*"
+],
+"both": true,
+"split": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Mirror_ZYN_Front",
+"image": "zyn_white",
+"center": [
+0.56,
+0.9,
+0.734
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+1,
+0
+],
+"width": 0.09,
+"on": [
+"Mirror_Shell"
+],
+"both": false,
+"back": 0.05,
+"depth": 0.16
+},
+{
+"name": "Mirror_ZYN_FrontR",
+"image": "zyn_white",
+"center": [
+-0.56,
+0.9,
+0.734
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+1,
+0
+],
+"width": 0.09,
+"on": [
+"Mirror_Shell"
+],
+"both": false,
+"back": 0.05,
+"depth": 0.16
+},
+{
+"name": "Mirror_ZYN_Top",
+"image": "zyn_white",
+"center": [
+0.585,
+1.03,
+0.85
+],
+"text": [
+-1,
+0,
+0
+],
+"dir": [
+0,
+0,
+-1
+],
+"width": 0.095,
+"on": [
+"Mirror_Shell"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.16
+},
+{
+"name": "Mirror_BingX",
+"image": "bingx_white",
+"center": [
+0.375,
+1.01,
+0.8
+],
+"text": [
+-1,
+0,
+0
+],
+"dir": [
+0,
+0,
+-1
+],
+"width": 0.08,
+"on": [
+"Mirror_Stay_A"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.16
+},
+{
+"name": "Halo_HP",
+"image": "hp_ring",
+"center": [
+0,
+0.96,
+0.96
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.62,
+-0.78
+],
+"width": 0.062,
+"on": [
+"Halo_Hoop"
+],
+"both": false,
+"back": 0.05,
+"depth": 0.16
+},
+{
+"name": "Halo_DXC",
+"image": "dxc_white",
+"center": [
+0.38,
+1.253,
+0.86
+],
+"text": [
+0.3,
+1,
+-0.27
+],
+"dir": [
+-0.95,
+0.25,
+-0.3
+],
+"width": 0.24,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.16
+},
+{
+"name": "Halo_Name",
+"image": "driver_name",
+"center": [
+0.36,
+1.672,
+0.7555
+],
+"text": [
+-0.1,
+1,
+-0.1
+],
+"dir": [
+-1,
+-0.1,
+0
+],
+"width": 0.15,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.14
+},
+{
+"name": "HaloIn_RM",
+"image": "richardmille_white",
+"center": [
+0.14,
+1.235,
+0.845
+],
+"text": [
+-0.4,
+-1,
+0.17
+],
+"dir": [
+1,
+-0.42,
+-0.25
+],
+"width": 0.15,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.14
+},
+{
+"name": "HaloIn_Bitdefender",
+"image": "bitdefender_white",
+"center": [
+0.19,
+1.42,
+0.8
+],
+"text": [
+-0.12,
+-1,
+0.2
+],
+"dir": [
+1,
+-0.1,
+-0.2
+],
+"width": 0.12,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.14
+},
+{
+"name": "HaloW_IBM",
+"image": "ibm_white",
+"center": [
+0,
+1.069,
+0.96
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.1,
+-1
+],
+"width": 0.044,
+"on": [
+"Halo_Winglet"
+],
+"both": false,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "HaloW_Shell",
+"image": "shell_plain",
+"center": [
+0.165,
+1.118,
+0.95
+],
+"text": [
+0.8,
+0.5,
+0
+],
+"dir": [
+0,
+0,
+-1
+],
+"width": 0.015,
+"on": [
+"Halo_Winglet"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.14
+},
+{
+"name": "Hump_RayBan",
+"image": "rayban_black",
+"center": [
+0.256,
+1.29,
+0.702
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+1,
+-0.05
+],
+"width": 0.062,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.03,
+"depth": 0.24,
+"jump": 0.05
+},
+{
+"name": "Helmet_UniCredit",
+"image": "unicredit",
+"center": [
+0.16,
+1.47,
+0.768
+],
+"text": [
+0,
+1,
+0.06
+],
+"dir": [
+-1,
+0,
+-0.35
+],
+"width": 0.118,
+"on": [
+"Dr_Helmet"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Helmet_Bitdefender",
+"image": "bitdefender_black",
+"center": [
+0.16,
+1.475,
+0.732
+],
+"text": [
+0,
+1,
+0.06
+],
+"dir": [
+-1,
+0,
+-0.1
+],
+"width": 0.104,
+"on": [
+"Dr_Helmet"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Helmet_Horse",
+"image": "horse",
+"center": [
+0,
+1.3,
+0.815
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+1,
+-0.55
+],
+"width": 0.034,
+"on": [
+"Dr_Helmet"
+],
+"both": false,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Helmet_44",
+"image": "number_44",
+"center": [
+0.15,
+1.574,
+0.775
+],
+"text": [
+0,
+1,
+0.06
+],
+"dir": [
+-1,
+-0.1,
+-0.45
+],
+"width": 0.04,
+"on": [
+"Dr_Helmet"
+],
+"both": true,
+"color": "#C98A00",
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Helmet_HP",
+"image": "hp_ring",
+"center": [
+0.075,
+1.56,
+0.86
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-0.5,
+0,
+-1
+],
+"width": 0.028,
+"on": [
+"Dr_Helmet"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Visor_HP",
+"image": "hp_ring",
+"center": [
+0,
+1.26,
+0.755
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+1,
+-0.1
+],
+"width": 0.018,
+"on": [
+"Dr_Visor_Strip",
+"Dr_Visor"
+],
+"both": false,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Visor_RM_L",
+"image": "richardmille_black",
+"center": [
+0.07,
+1.27,
+0.755
+],
+"text": [
+1,
+0.45,
+0
+],
+"dir": [
+-0.42,
+1,
+-0.1
+],
+"width": 0.052,
+"on": [
+"Dr_Visor_Strip",
+"Dr_Visor"
+],
+"both": false,
+"back": 0.05,
+"depth": 0.12
+},
+{
+"name": "Visor_RM_R",
+"image": "richardmille_black",
+"center": [
+-0.07,
+1.27,
+0.755
+],
+"text": [
+1,
+-0.45,
+0
+],
+"dir": [
+0.42,
+1,
+-0.1
+],
+"width": 0.052,
+"on": [
+"Dr_Visor_Strip",
+"Dr_Visor"
+],
+"both": false,
+"back": 0.05,
+"depth": 0.12
+}
+]

@@ -177,6 +177,7 @@
   ],
   "散热口": [
    "Gill_*Blade_*",
+   "Gill_*Cavity",
    "Vent_*"
   ]
  },

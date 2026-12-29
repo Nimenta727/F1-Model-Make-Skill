@@ -152,7 +152,7 @@ def refresh(car, args):
         D = [q for q in D if match(q["name"], only)]
         if not D:
             raise F1Error("decals.json 里没有这些标志：" + "、".join(only))
-    for o in [o for o in bpy.data.objects if o.name.startswith("Logo_") and (not only or match(o.name[5:], only))]:
+    for o in [o for o in bpy.data.objects if o.name.startswith("Logo_") and (not only or (match(o.name[5:], only) or match(o.name[5:].split(".")[0].removesuffix("_L").removesuffix("_R"), only)))]:
         bpy.data.objects.remove(o)
     bpy.ops.outliner.orphans_purge(do_recursive=True)             # 清掉旧图，换过的标志图才会重新读
     bpy.context.view_layer.update()
@@ -197,7 +197,13 @@ def solve(car, args):
     d = read_json(car.file("refs/cameras.json"))
     s = surface(car) if any("hull" in a for p in d["photos"] for a in p["points"]) else None   # 只用已知尺寸的点时，不需要先有车身
     r = [camera.solve(p, s) for p in d["photos"]]
-    write_json(car.file("refs/solved.json"), {"photos": r})
+    r, P = camera.joint(r, d)
+    write_json(car.file("refs/solved.json"), {"photos": r, "points": P})
+    for q in P:                                                     # 联合解出来的空间坐标，直接拿来定标志和车身
+        print("  %s：x=%.3f y=%.3f z=%.3f" % (q["note"], *q["xyz"]))
+    for c in r:
+        if "joint_px" in c:
+            print("%s：多照片联合后中位误差 %.1f 像素" % (c["name"], c["joint_px"]))
     for c in r:
         print("%s：中位误差 %.1f 像素，约 %.0f mm" % (c["name"], c["median_px"], c["median_mm"]))
         for e in c["errors"]:

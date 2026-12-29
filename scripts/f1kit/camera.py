@@ -81,6 +81,62 @@ def solve(ph, surf=None):
             "errors": [{"note": a.get("note", str(i)), "px": round(float(v), 1), "mm": round(float(m), 1)} for i, (a, v, m) in enumerate(zip(ph["points"], e, mm))]}
 
 
+def joint(cams, d):
+    """多张照片一起解。单张照片只点轮子时，车身中线和远侧会差几厘米；把同一个标志在几张照片里的位置连起来就准了。
+
+    cameras.json 里加：
+    "links": [{"note": "鼻锥 44", "x": 0, "px": {"side": [381, 397], "front45": [556, 293]}}, ...]   同一个点在各照片的像素；在车身中线上的写 "x": 0
+    "pairs": [{"note": "端板前上角", "x": 0.57, "photo": "side", "near": [u, v], "far": [u, v]}, ...]  左右对称的一对点
+    """
+    L, Q = d.get("links") or [], d.get("pairs") or []
+    N = {c["name"]: i for i, c in enumerate(cams)}
+    if len(cams) < 2 or len(L) < 6:
+        return cams, []
+    B = [np.array(c["B"]) for c in cams]
+    P0 = [np.array(c["p"], float) for c in cams]
+    size = [c["size"] for c in cams]
+    K = [(np.array([a["xyz"] for a in p["points"] if "xyz" in a], float), np.array([a["px"] for a in p["points"] if "xyz" in a], float)) for p in d["photos"]]
+    X0 = []
+    for l in L:                                                       # 初值：两条视线最近的地方
+        A, b = np.zeros((3, 3)), np.zeros(3)
+        for n, q in l["px"].items():
+            o, v = ray(cams[N[n]], *q)
+            M = np.eye(3) - np.outer(v, v)
+            A, b = A + M, b + M @ o
+        X0.append(np.linalg.solve(A, b))
+    Y0 = []
+    for a in Q:
+        o, v = ray(cams[N[a["photo"]]], *a["near"])
+        Y0 += list((o + v * (a["x"] - o[0]) / v[0])[1:])
+    nc, nl = len(cams), len(L)
+    seen = [([j for j, l in enumerate(L) if c["name"] in l["px"]]) for c in cams]
+    px = [np.array([L[j]["px"][c["name"]] for j in s], float).reshape(-1, 2) for c, s in zip(cams, seen)]
+    mid = [j for j, l in enumerate(L) if l.get("x") == 0]
+
+    def raw(t):
+        p, X, Y = t[:7 * nc].reshape(nc, 7), t[7 * nc:7 * nc + 3 * nl].reshape(nl, 3), t[7 * nc + 3 * nl:].reshape(-1, 2)
+        r = []
+        for i in range(nc):
+            r += [(project(p[i], B[i], K[i][0], size[i]) - K[i][1]) * .6, project(p[i], B[i], X[seen[i]], size[i]) - px[i]]
+        for a, y in zip(Q, Y):
+            i = N[a["photo"]]
+            r.append(project(p[i], B[i], [[a["x"], *y], [-a["x"], *y]], size[i]) - np.array([a["near"], a["far"]], float))
+        return np.concatenate([k.reshape(-1, 2) for k in r]), X[mid, 0]
+    t = np.r_[np.concatenate(P0), np.ravel(X0), Y0]
+    scale = np.r_[np.tile([1, 1, 1, .1, .1, .1, 1], nc), np.full(3 * nl + len(Y0), .2)]
+    w = np.ones(len(raw(t)[0]))
+    for _ in range(14):                                               # 点错的点权重越来越低
+        t, _r = lm(lambda q: (lambda a: np.r_[(a[0] * w[:, None]).ravel(), a[1] * 1000])(raw(q)), t, scale, it=25)
+        e = np.linalg.norm(raw(t)[0], axis=1)
+        w = 1 / np.sqrt(1 + (e / 2.) ** 2)
+    out = []
+    for i, c in enumerate(cams):
+        e = np.linalg.norm(project(t[7 * i:7 * i + 7], B[i], t[7 * nc:7 * nc + 3 * nl].reshape(nl, 3)[seen[i]], size[i]) - px[i], axis=1) if seen[i] else np.zeros(1)
+        out.append(dict(c, p=[float(v) for v in t[7 * i:7 * i + 7]], joint_px=round(float(np.median(e)), 2)))
+    X = t[7 * nc:7 * nc + 3 * nl].reshape(nl, 3)
+    return out, [dict(note=l.get("note", ""), xyz=[round(float(v), 3) for v in x]) for l, x in zip(L, X)]
+
+
 def ray(cam, u, v):
     """像素 → 射线（起点, 方向）。用来把照片上的标志位置投回曲面。"""
     p, B, s = np.array(cam["p"]), np.array(cam["B"]), cam["size"]

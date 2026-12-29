@@ -131,8 +131,9 @@ class Shell:
         K = np.array(kb + kr)
         d = np.diff(ys)
         rows = [ys[0]]
-        for a, b, w in zip(ys[:-1], ys[1:], d):
-            st = .0035 if w < .045 else .010
+        V = np.linalg.norm(np.diff(K, axis=0), axis=2).max(1)          # 唇口这类地方截面变化快，站要加密，否则涂装细线会成锯齿
+        for a, b, w, v in zip(ys[:-1], ys[1:], d, V):
+            st = .0035 if w < .045 or (v / w > .9 and w < .085) else .010
             rows += list(np.linspace(a, b, max(2, int(np.ceil(w / st))) + 1)[1:])
         self.rows = np.array(rows)
         S = pchip(ys, K.reshape(len(ys), -1))(self.rows).reshape(-1, NB, 2)

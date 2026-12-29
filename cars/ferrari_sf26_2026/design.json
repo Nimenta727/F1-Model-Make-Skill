@@ -1,206 +1,278 @@
 {
  "unique": [
-  "",
-  "",
-  ""
+  "背鳍前半段的五级锯齿台阶",
+  "发动机盖肩部四道瓦片式长叶片，红白双细线从叶片上跨过",
+  "进气箱侧面的大圆角通孔，里面有 E 标",
+  "两块竖板加三层横片的导流板，和一根斜着的金属撑杆"
  ],
  "nose": {
   "_看什么": "鼻锥：尖端宽窄高低、和前翼怎么连、下表面形状",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "鼻锥细长下垂，尖端是扁方的黑色碳纤维块，中间一个小孔；两块竖板连到主翼；鼻锥两侧各有一根粗短横筒",
+  "from": [
+   "front_wing_zandvoort.jpg",
+   "high_nose_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "front_wing": {
   "_看什么": "前翼：几片、内端怎么收、哪几片可动、端板和脚板形状",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "主翼加两片襟翼；端板前缘圆弧往后抬高，外侧中部横着一片小翼，脚板外缘卷成波浪，脚板前部有一块竖直小片，后外角有小立片",
+  "from": [
+   "high_nose_austria.jpg",
+   "front_wing_zandvoort.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "front_suspension": {
   "_看什么": "前悬挂：推杆还是拉杆、上下叉臂的高低和前后倾斜",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "推杆；上叉臂内端高，接在红黑交界处，两根前后分得很开",
+  "from": [
+   "front_cockpit_zandvoort.jpg",
+   "front45_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "sidepod_inlet": {
   "_看什么": "侧箱进气口：横的还是竖的、上唇下唇谁更靠前、宽高比、离座舱多远、有没有第二个开口",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "扁宽的横口，藏在往前伸的黑色上唇下面；外侧下唇斜着往后收；内侧离底盘约 9 厘米",
+  "from": [
+   "front_cockpit_zandvoort.jpg",
+   "side_mid_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "undercut": {
   "_看什么": "侧箱前下方掏空：多深、从哪里开始、往后怎么收",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "掏空从上唇前端一直斜切到底板，露碳；底板前段翻得很高，和侧箱根部连成一片",
+  "from": [
+   "side_mid_austria.jpg",
+   "high_cockpit_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "sidepod_body": {
   "_看什么": "侧箱上表面：下洗坡道、平肩还是水槽、收腰位置、尾段粗细",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "外壁是饱满的圆肩，没有硬棱线；最宽处在壳牌标附近，往后收腰，下边沿在后轮前急剧上抬",
+  "from": [
+   "side_austria.jpg",
+   "front45_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "cooling_exits": {
   "_看什么": "散热口：叶片还是开孔、在哪里、几片、朝向",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "发动机盖和侧箱肩部之间四道瓦片式长叶片：每片后缘翘起，后面一道细缝",
+  "from": [
+   "side_cover_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "engine_cover": {
   "_看什么": "发动机盖：脊线高低、肩部宽窄、和侧箱怎么过渡",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "上半截很薄，几乎竖直；到底部有一条折线，折线以外是缓缓下斜的宽肩，一直连到侧箱",
+  "from": [
+   "side_cover_austria.jpg",
+   "front45_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "fin": {
   "_看什么": "背鳍：起点、上缘走向、后缘形状；没有就写没有",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "背鳍从进气箱后开始，前半段上缘是五级锯齿台阶，后半段平直，后缘往后下斜",
+  "from": [
+   "side_cover_austria.jpg",
+   "side_rear_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "airbox": {
   "_看什么": "进气箱：口的形状、内部分几格、防滚架支柱几条、怎么落到车身",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "高而窄的 A 字形口；侧面有大圆角通孔，孔里黑色底板贴 E 标；两侧各一片横翼加末端竖片",
+  "from": [
+   "side_cover_austria.jpg",
+   "front_cockpit_zandvoort.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "halo": {
   "_看什么": "Halo 整流：顶面导流片、和车身的过渡",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "露碳纹；后端是细尖头，贴着车身白色隆起收尾；顶上一圈薄导流片",
+  "from": [
+   "high_cockpit_austria.jpg",
+   "front_cockpit_zandvoort.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "mirrors": {
   "_看什么": "后视镜：外形、支架几根、连到哪里",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "方正的扁长红壳，外端白色小灯；一根扁横臂连座舱边，一根弯支架落在侧箱上",
+  "from": [
+   "front_zandvoort.jpg",
+   "high_cockpit_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "floor": {
   "_看什么": "底板：边缘卷曲、切口、前部导流板的层数和形状",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "导流板是两块带圆角的竖板，后面三层扭转横片；金属斜撑杆从底盘拉到竖板下部；底板外缘较平直，后角有上翘小片",
+  "from": [
+   "side_mid_austria.jpg",
+   "front45_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "diffuser": {
   "_看什么": "扩散器和车尾：出口形状、尾灯、碰撞结构",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "碰撞结构细长，末端黑框椭圆尾灯；扩散器看不清",
+  "from": [
+   "rear45_close_melbourne.jpg"
+  ],
+  "sure": "大概",
   "plan": ""
  },
  "rear_wing": {
   "_看什么": "尾翼：几片、端板轮廓、支架单还是双、直道模式怎么动",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "三片，片间有小钩形连接件，中间一个作动盒；双支柱上宽下窄；端板下端内收并带弯折，后缘有灯条",
+  "from": [
+   "high_rear_austria.jpg",
+   "front_zandvoort.jpg",
+   "rear45_close_melbourne.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "rear_suspension": {
   "_看什么": "后悬挂：推杆还是拉杆、叉臂位置",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "推杆；杆件多被轮胎挡住",
+  "from": [
+   "front45_austria.jpg",
+   "rear45_melbourne.jpg"
+  ],
+  "sure": "大概",
   "plan": ""
  },
  "livery": {
   "_看什么": "涂装：底色、色块走向、哪里露碳、哑光还是亮光",
-  "see": "",
-  "from": [],
-  "sure": "",
+  "see": "亮光红；座舱、进气箱和发动机盖前半白色，交界是一红一白双细线，先平后急速上扬到背鳍；底盘以下露碳，侧箱底边菱格碳布",
+  "from": [
+   "side_austria.jpg",
+   "side_cover_austria.jpg",
+   "high_cockpit_austria.jpg"
+  ],
+  "sure": "清楚",
   "plan": ""
  },
  "reuse": {
   "front_rim": {
    "_看什么": "前轮辋：辐条几根、粗细、轮心样式",
-   "same": "",
-   "see": "",
-   "from": []
+   "same": "已改",
+   "see": "10 组双细辐条，黄色刻度圈，银色轮心",
+   "from": [
+    "side_nose_austria.jpg"
+   ]
   },
   "rear_rim": {
    "_看什么": "后轮辋：辐条还是整块轮盖",
-   "same": "",
-   "see": "",
-   "from": []
+   "same": "已改",
+   "see": "黑色盘面上 8 道窄筋，黄色刻度圈",
+   "from": [
+    "side_rear_austria.jpg"
+   ]
   },
   "brakes": {
    "_看什么": "刹车风道和挡板露在外面的部分",
-   "same": "",
-   "see": "",
+   "same": "没照片",
+   "see": "只能从辐条缝里看到一点",
    "from": []
   },
   "front_arms": {
    "_看什么": "前叉臂：高低、粗细",
-   "same": "",
-   "see": "",
-   "from": []
+   "same": "已改",
+   "see": "上叉臂内端抬高约 12 厘米",
+   "from": [
+    "front_cockpit_zandvoort.jpg"
+   ]
   },
   "rear_arms": {
    "_看什么": "后叉臂：高低、整流罩",
-   "same": "",
-   "see": "",
+   "same": "没照片",
+   "see": "被轮胎和车身挡住",
    "from": []
   },
   "exhaust": {
    "_看什么": "排气尾管：粗细、几根、隔热罩",
-   "same": "",
-   "see": "",
-   "from": []
+   "same": "已改",
+   "see": "粗银管，从红色车身后端中间伸出，位置比通用件高",
+   "from": [
+    "high_rear_austria.jpg",
+    "rear45_close_melbourne.jpg"
+   ]
   },
   "crash_light": {
    "_看什么": "碰撞结构和尾灯外框",
-   "same": "",
-   "see": "",
-   "from": []
+   "same": "已改",
+   "see": "椭圆灯，外框黑色",
+   "from": [
+    "rear45_close_melbourne.jpg"
+   ]
   },
   "halo": {
    "_看什么": "Halo 整流件、和车身的连接",
-   "same": "",
-   "see": "",
-   "from": []
+   "same": "已改",
+   "see": "后腿换成细尖头，加顶部导流片和立柱底座",
+   "from": [
+    "high_cockpit_austria.jpg"
+   ]
   },
   "headrest": {
    "_看什么": "头枕和座舱包边",
-   "same": "",
-   "see": "",
+   "same": "没照片",
+   "see": "白色外壳，形状看不全",
    "from": []
   },
   "steering_wheel": {
    "_看什么": "方向盘外形和布局",
-   "same": "",
-   "see": "",
+   "same": "没照片",
+   "see": "被车手挡住",
    "from": []
   },
   "driver": {
    "_看什么": "头盔、手套、车服",
-   "same": "",
-   "see": "",
-   "from": []
+   "same": "已改",
+   "see": "黄底头盔，红色车服；手绘细线不复刻",
+   "from": [
+    "high_cockpit_austria.jpg"
+   ]
   },
   "sensors": {
    "_看什么": "皮托管、天线",
-   "same": "",
-   "see": "",
-   "from": []
+   "same": "已改",
+   "see": "倒 L 形传感器，两根短横杆朝前；天线在座舱前",
+   "from": [
+    "high_nose_austria.jpg",
+    "front_cockpit_zandvoort.jpg"
+   ]
   },
   "camera": {
    "_看什么": "T 形摄像架",
-   "same": "",
-   "see": "",
-   "from": []
+   "same": "规则统一",
+   "see": "T 形架一致，换成荧光黄",
+   "from": [
+    "front_cockpit_zandvoort.jpg"
+   ]
   }
  }
 }
