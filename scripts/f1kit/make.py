@@ -35,7 +35,7 @@ def mat(p, default="LV_Black"):
     if fin not in ("gloss", "metal", "satin", "matte"):
         raise F1Error("零件 %s：finish 只能是 gloss / metal / satin / matte" % p.get("name"))
     pt = m.get("pattern") if isinstance(m, dict) else None
-    ex = {k: m[k] for k in ("pattern", "fade") if m.get(k)} if isinstance(m, dict) else {}
+    ex = {k: m[k] for k in ("pattern", "fade", "pearl") if m.get(k)} if isinstance(m, dict) else {}
     n = "Paint_%s_%s" % (str(c).strip("#"), fin) + ("_%04x" % (zlib.crc32(json.dumps(ex, sort_keys=True).encode()) & 0xffff) if ex else "")
     if n not in bpy.data.materials:
         q = bpy.data.materials["LV_Black"].copy()
@@ -57,6 +57,9 @@ def mat(p, default="LV_Black"):
             squares(q.node_tree, b, color(c), pt)
         if isinstance(m, dict) and m.get("fade"):
             fade(q.node_tree, b, color(c), m["fade"])
+        if isinstance(m, dict) and m.get("pearl"):
+            from .livery import pearl
+            pearl(q.node_tree, b, m["pearl"])
     return n
 
 
@@ -83,7 +86,33 @@ def squares(t, b, base, pt):
     link(f.outputs[0], k.inputs[0])
     link(k.outputs[0], w.inputs["Vector"])
     link(w.outputs["Value"], c.inputs[0])
-    link(c.outputs[0], x.inputs[0])
+    hit = c.outputs[0]
+    if pt.get("kind") == "diamonds":                                  # 转 45 度，每格大小随机，不占满
+        r.inputs["Angle"].default_value = tl + math.radians(45)
+        d, a, e, h, u, z = [new(q) for q in ("ShaderNodeVectorMath", "ShaderNodeVectorMath", "ShaderNodeSeparateXYZ", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeMath")]
+        l = new("ShaderNodeMath")
+        o = new("ShaderNodeSeparateColor")
+        d.operation, a.operation, a.inputs[1].default_value = "FRACTION", "SUBTRACT", (.5, .5, .5)
+        link(f.outputs[0], d.inputs[0])
+        link(d.outputs[0], a.inputs[0])
+        ab = new("ShaderNodeVectorMath")
+        ab.operation = "ABSOLUTE"
+        link(a.outputs[0], ab.inputs[0])
+        link(ab.outputs[0], e.inputs[0])
+        h.operation = "MAXIMUM"
+        link(e.outputs[1], h.inputs[0])
+        link(e.outputs[2], h.inputs[1])
+        link(w.outputs["Color"], o.inputs[0])
+        u.operation, u.inputs[1].default_value, u.inputs[2].default_value = "MULTIPLY_ADD", .30, .12
+        link(o.outputs[1], u.inputs[0])
+        l.operation = "LESS_THAN"
+        link(h.outputs[0], l.inputs[0])
+        link(u.outputs[0], l.inputs[1])
+        z.operation = "MULTIPLY"
+        link(l.outputs[0], z.inputs[0])
+        link(c.outputs[0], z.inputs[1])
+        hit = z.outputs[0]
+    link(hit, x.inputs[0])
     link(next(o for o in x.outputs if o.type == "RGBA"), b.inputs["Base Color"])
 
 

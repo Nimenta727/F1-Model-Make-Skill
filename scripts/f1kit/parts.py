@@ -446,7 +446,7 @@ def rubber():
             continue
         t = m.node_tree
         im = next(n.image for n in t.nodes if n.type == "TEX_IMAGE")
-        old = t.nodes.get("Mix.001")
+        old = None if "f1_band" in m else t.nodes.get("Mix.001")  # 重复运行时用存下来的配方色
         col = tuple(old.inputs[i].default_value[:3] for i in range(len(old.inputs)) if old.inputs[i].type == "RGBA")[0] if old else tuple(m.get("f1_band", (.6, .02, .03)))
         m["f1_band"] = col
         t.nodes.clear()

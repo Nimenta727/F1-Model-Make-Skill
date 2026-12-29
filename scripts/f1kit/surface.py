@@ -217,6 +217,11 @@ class Surface:
         k = int(self.iseam[i])
         lo = int(np.argmax(q[:k, 0]))
         zz = np.maximum.accumulate(q[lo:k + 1, 1])
+        if z < zz[0]:                                             # 最宽处以下（侧箱下方内收、根部外翻）：取这个高度上最靠外的那一层
+            c = [(q[m - 1, 0] + (q[m, 0] - q[m - 1, 0]) * (z - q[m - 1, 1]) / (q[m, 1] - q[m - 1, 1]), m) for m in range(1, lo + 1) if (q[m - 1, 1] - z) * (q[m, 1] - z) <= 0 and q[m, 1] != q[m - 1, 1]]
+            if c:
+                m = max(c)[1]
+                zz, lo = np.array([min(q[m - 1, 1], q[m, 1]), max(q[m - 1, 1], q[m, 1])]), m - 1
         z = float(np.clip(z, zz[0], zz[-1]))
         j = lo + int(np.clip(np.searchsorted(zz, z), 1, len(zz) - 1))
         u = np.clip((z - q[j - 1, 1]) / max(1e-9, q[j, 1] - q[j - 1, 1]), 0, 1)

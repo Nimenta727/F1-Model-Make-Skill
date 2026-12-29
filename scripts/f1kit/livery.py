@@ -4,7 +4,8 @@
   {"name": "侧箱主色", "color": "#1B2A6B", "finish": "gloss|metal|matte|carbon", "view": "side|top",
    "polygon": [[y, z], ...] 或 [[y, x], ...], "round": 圆角次数, "on": ["body","cover","airbox","fin"],
    "limit": {"x": [最小, 最大], "y": .., "z": .., "nz": ..}}
-"pattern": {"kind": "squares", "size": 边长米, "density": 0–1, "seed": 1, "tilt": 度} 只在色块范围内撒方块暗纹。
+"pearl": 写在 livery.json 最外层，{"flake": 闪粉强弱, "edge": 斜看时变暗到几成, "rough": 粗糙度}，让 metal 色块变成珠光底漆 + 清漆两层。
+"pattern": {"kind": "squares"（正方块）或 "diamonds"（尖角朝上的菱形，大小渐变、半透明，可加 "alpha"、"spread"）, "size": 边长米, "density": 0–1, "seed": 1, "tilt": 度} 只在色块范围内撒方块暗纹。
 不写 polygon 表示整块（再用 limit 收窄）。左右自动对称。
 """
 import numpy as np
@@ -40,9 +41,10 @@ def _grid(P, w=W, h=H):
 
 def _squares(a, b, sp):
     """按网格随机撒小方块：每格一块，位置、大小、转角都略有变化。越靠低频噪声的谷底越稀，像织锦那样成片出现。"""
-    if sp.get("kind", "squares") != "squares":
-        raise F1Error("涂装花纹只支持 squares")
-    s, t = float(sp.get("size", .02)), np.radians(sp.get("tilt", 12.))
+    kind = sp.get("kind", "squares")
+    if kind not in ("squares", "diamonds"):
+        raise F1Error("涂装花纹只支持 squares 和 diamonds")
+    s, t = float(sp.get("size", .02)), np.radians(sp.get("tilt", 12.) + (45 if kind == "diamonds" else 0))
     u, v = (a * np.cos(t) + b * np.sin(t)) / (s * 1.35), (b * np.cos(t) - a * np.sin(t)) / (s * 1.35)
     i, j = np.floor(u).astype(np.int64), np.floor(v).astype(np.int64)
 
@@ -50,6 +52,14 @@ def _squares(a, b, sp):
         h = (i * 73856093) ^ (j * 19349663) ^ (k * 83492791 + int(sp.get("seed", 1)) * 2654435761)
         h = (h ^ (h >> 13)) * 1274126177 & 0x7fffffff
         return (h % 100003) / 100003.
+    if kind == "diamonds":                                        # 成片出现：片中间大而密，往外变小变稀；深浅也不一样
+        f = float(sp.get("spread", .30))
+        q = a / f + .9 * np.sin(b / f * 1.7 + int(sp.get("seed", 1)))
+        w = np.clip(.5 + .5 * np.sin(q * 2.1) * np.cos(b / f * 2.6 + .7 * np.sin(a / f)) + .15, 0, 1)
+        on = rnd(1) < float(sp.get("density", .5)) * (.15 + 1.2 * w)
+        hs = (.13 + .27 * rnd(2)) * (.45 + .65 * w)
+        d = np.maximum(np.abs(u - i - .5 - (rnd(3) - .5) * .12), np.abs(v - j - .5 - (rnd(4) - .5) * .12))
+        return (np.clip((hs - d) * s * 1.35 / .0008 + .5, 0, 1) * on * float(sp.get("alpha", .8)) * (.55 + .45 * rnd(5))).astype(np.float32)
     w = .5 + .25 * np.sin(i * .37 + 1.3 * np.sin(j * .23)) + .25 * np.sin(j * .41 + .9 * np.sin(i * .19))
     on = rnd(1) < float(sp.get("density", .5)) * (.35 + 1.1 * w)
     hs = .24 + .24 * rnd(2)
@@ -109,7 +119,58 @@ def image(name, rgb, data):
     return i
 
 
-def material(tag, col, mask):
+def pearl(t, b, sp, mask=None):
+    """珠光底漆：把颜色接口里的颜色乘上闪粉明暗，斜看变暗，再调成高金属度。mask 是“金属漆”通道，没有就整件都是。"""
+    new, link = t.nodes.new, t.links.new
+
+    def math(op, a, c):
+        n = new("ShaderNodeMath")
+        n.operation = op
+        for k, v in enumerate((a, c)):
+            if isinstance(v, (int, float)):
+                n.inputs[k].default_value = v
+            else:
+                link(v, n.inputs[k])
+        return n.outputs[0]
+
+    def mix(kind, fac, A, B, to):
+        n = new("ShaderNodeMix")
+        n.data_type = kind
+        q = [i for i in n.inputs if i.type == {"FLOAT": "VALUE", "RGBA": "RGBA"}[kind]][-2:]
+        for i, v in zip(q, (A, B)):
+            if hasattr(v, "links"):
+                link(v, i)
+            else:
+                i.default_value = v
+        if fac is None:
+            n.inputs[0].default_value = 1.
+        else:
+            link(fac, n.inputs[0])
+        link(next(o for o in n.outputs if o.type == {"FLOAT": "VALUE", "RGBA": "RGBA"}[kind]), to)
+    c = b.inputs["Base Color"]
+    src = c.links[0].from_socket if c.links else tuple(c.default_value)
+    g, v, lw, sx = new("ShaderNodeTexCoord"), new("ShaderNodeTexVoronoi"), new("ShaderNodeLayerWeight"), new("ShaderNodeSeparateColor")
+    v.inputs["Scale"].default_value = float(sp.get("scale", 1900))
+    link(g.outputs["Object"], v.inputs["Vector"])
+    link(v.outputs["Color"], sx.inputs[0])
+    lw.inputs["Blend"].default_value = .5
+    k = float(sp.get("flake", .5))
+    e = math("MULTIPLY", math("ADD", math("MULTIPLY", math("POWER", sx.outputs[0], 3.), 2.2 * k), 1 - k * .55),
+             math("SUBTRACT", 1., math("MULTIPLY", math("POWER", lw.outputs["Facing"], 1.4), 1 - float(sp.get("edge", .35)))))
+    m = new("ShaderNodeVectorMath")
+    m.operation = "SCALE"
+    if isinstance(src, tuple):
+        m.inputs[0].default_value = src[:3]
+    else:
+        link(src, m.inputs[0])
+    link(e, m.inputs["Scale"])
+    mix("RGBA", mask, src, m.outputs[0], c)
+    for n, val in (("Metallic", float(sp.get("metal", .88))), ("Roughness", float(sp.get("rough", .33)))):
+        i = b.inputs[n]
+        mix("FLOAT", mask, i.links[0].from_socket if i.links else i.default_value, val, i)
+
+
+def material(tag, col, mask, sp=None):
     """沿用部件库的车漆 + 碳布材质，只把主色换成贴图。"""
     import bpy
     nm = "Paint_" + tag
@@ -132,6 +193,9 @@ def material(tag, col, mask):
     # 辅色通道改作“金属漆”：颜色仍取贴图
     s = [i for i in t.nodes["Mix.004"].inputs if i.name == "B" and i.type == "RGBA"][0]
     t.links.new(c.outputs[0], s)
+    if sp:
+        t.nodes["Vector Math.001"].inputs["Scale"].default_value = .05      # 闪粉法线别太乱，否则强反光里会出黑点
+        pearl(t, next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED"), sp, t.nodes["Separate Color"].outputs[1])
     return m
 
 
@@ -204,7 +268,7 @@ def apply(sp, surf, car):
             continue
         C, met, cb = paint(P, zones, base, tag)
         paintd = (1 - cb) * (1 - met)
-        M = material(tag, image("paint_%s" % tag, C, False), image("paint_%s_mask" % tag, np.stack([paintd, met, cb], 2), True))
+        M = material(tag, image("paint_%s" % tag, C, False), image("paint_%s_mask" % tag, np.stack([paintd, met, cb], 2), True), sp.get("pearl"))
         y0, y1 = float(P[0, P.shape[1] // 2, 1]), float(P[-1, P.shape[1] // 2, 1])
         for nme, vf in obs:
             o = O.get(nme)
@@ -226,6 +290,12 @@ def part_colors(sp):
         b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         for l in list(b.inputs["Base Color"].links):
             m.node_tree.links.remove(l)
+        if isinstance(c, dict):                                      # {"color","finish"}：satin 半哑、matte 哑光
+            for k, v in {"satin": (("Roughness", .40), ("Coat Weight", .12), ("Coat Roughness", .35)), "matte": (("Roughness", .55), ("Coat Weight", 0.))}.get(c.get("finish"), ()):
+                for l in list(b.inputs[k].links):
+                    m.node_tree.links.remove(l)
+                b.inputs[k].default_value = v
+            c = c["color"]
         b.inputs["Base Color"].default_value = (*color(c), 1)
         hit = [o for o in O if o.type == "MESH" and match(o.name, [pat])]
         if not hit:

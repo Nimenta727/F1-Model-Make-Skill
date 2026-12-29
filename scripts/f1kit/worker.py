@@ -59,6 +59,17 @@ def open_car(car, path=None):
     return p
 
 
+def hook(car):
+    """车型独有的零件写在车文件夹的 parts.py：build(ctx) 生成时跑一次；refresh(ctx) 可选，要写成重复运行结果一样，refresh 命令也会跑它。"""
+    f = os.path.join(car.dir, "parts.py")
+    if not os.path.isfile(f):
+        return {}
+    ns = {"__file__": f, "__name__": "car_parts"}
+    with open(f, encoding="utf-8") as h:
+        exec(compile(h.read(), f, "exec"), ns)
+    return ns
+
+
 def build(car, args):
     G = read_json(NAMES)
     bpy.ops.wm.open_mainfile(filepath=library(), use_scripts=False)
@@ -87,11 +98,8 @@ def build(car, args):
         parts.join_cutters(bpy.data.objects["Body_Skin"])
     parts.solid(bpy.data.objects["Body_Skin"])
     parts.remove(car.get("remove"))
-    hook = os.path.join(car.dir, "parts.py")                      # 车型独有的零件写在这里：def build(ctx)
-    if os.path.isfile(hook):
-        ns = {"__file__": hook, "__name__": "car_parts"}
-        with open(hook, encoding="utf-8") as f:
-            exec(compile(f.read(), hook, "exec"), ns)
+    ns = hook(car)
+    if ns:
         ns["build"](ctx)
         print("车型专用零件：parts.py")
     parts.palette(car.get("palette"))
@@ -133,6 +141,10 @@ def refresh(car, args):
     if bad:
         raise F1Error("这些零件要在车身上开口，得用 build：" + "、".join(bad))
     make.run(P, {"car": car, "surface": s, "groups": G, "parts": parts, "make": make})
+    ns = hook(car)
+    if "refresh" in ns:
+        ns["refresh"]({"car": car, "surface": s, "groups": G, "parts": parts, "make": make})
+        print("车型专用零件：parts.py 的 refresh")
     livery.part_colors(car.sub("livery") or {})
     parts.rubber()
     D, only = car.sub("decals") or [], [k for k in args.get("decals", "").split(",") if k]

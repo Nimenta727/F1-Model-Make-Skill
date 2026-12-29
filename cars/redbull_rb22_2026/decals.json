@@ -192,54 +192,6 @@
 "both": true
 },
 {
-"name": "Pod_Damac",
-"image": "damac_white",
-"center": [
-0.505,
-1.285,
-0.62
-],
-"text": [
-0,
-1,
-0
-],
-"dir": [
--0.15,
-0,
--1
-],
-"width": 0.235,
-"on": [
-"Body_Skin"
-],
-"both": true
-},
-{
-"name": "Lip_Pepe",
-"image": "pepejeans_white",
-"center": [
-0.415,
-1.105,
-0.64
-],
-"text": [
-0.72,
-1,
--0.08
-],
-"dir": [
--0.12,
-0.12,
--1
-],
-"width": 0.165,
-"on": [
-"Body_Skin"
-],
-"both": true
-},
-{
 "name": "Side_Carlyle",
 "image": "carlyle_white",
 "center": [
@@ -457,30 +409,6 @@
 ],
 "both": true,
 "split": true
-},
-{
-"name": "Nose_TAG",
-"image": "tagheuer_color",
-"center": [
-0.105,
-0.44,
-0.68
-],
-"text": [
-0,
-1,
-0
-],
-"dir": [
--0.12,
-0,
--1
-],
-"width": 0.09,
-"on": [
-"Body_Skin"
-],
-"both": true
 },
 {
 "name": "Nose_Mobil1",
@@ -807,32 +735,6 @@
 "depth": 0.5
 },
 {
-"name": "Nose_Oracle",
-"image": "oracle_white",
-"center": [
-0,
-0.6,
-0.75
-],
-"text": [
-1,
-0,
-0
-],
-"dir": [
-0,
-0.1,
--1
-],
-"width": 0.15,
-"on": [
-"Body_Skin"
-],
-"both": false,
-"back": 0.3,
-"depth": 0.5
-},
-{
 "name": "Fin_Number_L",
 "image": "number_3_fin",
 "center": [
@@ -885,54 +787,6 @@
 "both": false,
 "back": 0.1,
 "depth": 0.14
-},
-{
-"name": "Halo_Damac",
-"image": "damac_white",
-"center": [
-0.232,
-1.165,
-0.85
-],
-"text": [
-0.55,
-1,
--0.16
-],
-"dir": [
--0.85,
-0.45,
--0.3
-],
-"width": 0.11,
-"on": [
-"Halo_Hoop"
-],
-"both": true
-},
-{
-"name": "Halo_Visa",
-"image": "visa_white",
-"center": [
-0.318,
-1.375,
-0.808
-],
-"text": [
-0.12,
-1,
--0.21
-],
-"dir": [
--1,
-0.12,
--0.28
-],
-"width": 0.085,
-"on": [
-"Halo_Hoop"
-],
-"both": true
 },
 {
 "name": "EP_Mobil",
@@ -1199,31 +1053,6 @@
 "finish": "foil"
 },
 {
-"name": "Mirror_Visa",
-"image": "visa_white",
-"center": [
-0.6,
-0.985,
-0.8
-],
-"text": [
--1,
-0,
-0
-],
-"dir": [
-0,
-0.05,
--1
-],
-"width": 0.085,
-"on": [
-"Mirror_Shell"
-],
-"both": true,
-"depth": 0.1
-},
-{
 "name": "Visor_Oracle",
 "image": "oracle_white",
 "center": [
@@ -1397,216 +1226,6 @@
 "parent": "Spin_Rear_L"
 },
 {
-"name": "HaloIn_Ava",
-"image": "avatrade_white",
-"center": [
-0.268,
-1.36,
-0.832
-],
-"text": [
--0.12,
--1,
-0.2
-],
-"dir": [
-0.55,
-0,
--0.85
-],
-"width": 0.105,
-"on": [
-"Halo_Hoop"
-],
-"both": true,
-"back": 0.05,
-"depth": 0.1
-},
-{
-"name": "HaloIn_FordR",
-"image": "racing_white",
-"center": [
-0.243,
-1.235,
-0.855
-],
-"text": [
--0.35,
--1,
-0.2
-],
-"dir": [
-0.45,
--0.2,
--0.85
-],
-"width": 0.07,
-"on": [
-"Halo_Hoop"
-],
-"both": true,
-"back": 0.05,
-"depth": 0.1
-},
-{
-"name": "HaloIn_ATT",
-"image": "att_white",
-"center": [
-0.165,
-1.135,
-0.872
-],
-"text": [
--0.75,
--0.8,
-0.05
-],
-"dir": [
-0.2,
--0.2,
--0.95
-],
-"width": 0.06,
-"on": [
-"Halo_Hoop"
-],
-"both": true,
-"back": 0.05,
-"depth": 0.1
-},
-{
-"name": "Halo_TAG",
-"image": "tagheuer_color",
-"center": [
-0.06,
-1.075,
-0.88
-],
-"text": [
--1,
--0.35,
-0
-],
-"dir": [
-0,
-0.1,
--1
-],
-"width": 0.05,
-"on": [
-"Halo_Hoop"
-],
-"both": true,
-"back": 0.05,
-"depth": 0.1
-},
-{
-"name": "Hump_Gate",
-"image": "gate_white",
-"center": [
-0.285,
-1.42,
-0.705
-],
-"text": [
-1,
-0,
-0
-],
-"dir": [
-0,
-1,
--0.45
-],
-"width": 0.06,
-"on": [
-"Body_Skin"
-],
-"both": true,
-"back": 0.08,
-"depth": 0.14
-},
-{
-"name": "Pillar_MyPaddock",
-"image": "mypaddock_white",
-"center": [
-0.075,
-0.86,
-0.64
-],
-"text": [
-0,
-1,
-0
-],
-"dir": [
--0.6,
-0,
--1
-],
-"width": 0.1,
-"on": [
-"Body_Skin",
-"Halo_Hoop"
-],
-"both": true,
-"split": true,
-"back": 0.08,
-"depth": 0.14
-},
-{
-"name": "Deck_RedBull",
-"image": "redbull_full",
-"center": [
-0.175,
-0.8,
-0.66
-],
-"text": [
-0,
-1,
-0
-],
-"dir": [
--0.35,
-0,
--1
-],
-"width": 0.15,
-"on": [
-"Body_Skin"
-],
-"both": true,
-"back": 0.08,
-"depth": 0.14
-},
-{
-"name": "Deck_Sun",
-"image": "redbull_sun",
-"center": [
-0,
-0.535,
-0.75
-],
-"text": [
-1,
-0,
-0
-],
-"dir": [
-0,
-0.1,
--1
-],
-"width": 0.085,
-"on": [
-"Body_Skin"
-],
-"both": false,
-"back": 0.3,
-"depth": 0.5
-},
-{
 "name": "Nose_FIA",
 "image": "fia_white",
 "center": [
@@ -1685,31 +1304,6 @@
 "both": true,
 "back": 0.1,
 "depth": 0.2
-},
-{
-"name": "Mark_E",
-"image": "mark_e",
-"center": [
-0.215,
-1.945,
-0.705
-],
-"text": [
-0,
-1,
-0
-],
-"dir": [
--1,
-0,
--0.8
-],
-"width": 0.058,
-"on": [
-"Body_Skin"
-],
-"both": true,
-"split": true
 },
 {
 "name": "Mark_Tri",
@@ -2000,5 +1594,551 @@
 "back": 0.12,
 "depth": 0.25,
 "jump": 0.05
+},
+{
+"name": "Deck_TAG",
+"image": "tagheuer_color",
+"center": [
+0,
+0.47,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.05,
+-1
+],
+"width": 0.15,
+"on": [
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Deck_Oracle",
+"image": "oracle_white",
+"center": [
+0,
+0.655,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.05,
+-1
+],
+"width": 0.215,
+"on": [
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Deck_Sun",
+"image": "redbull_sun",
+"center": [
+0.105,
+0.588,
+0.75
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.05,
+-1
+],
+"width": 0.08,
+"on": [
+"Body_Skin"
+],
+"both": false,
+"back": 0.3,
+"depth": 0.5
+},
+{
+"name": "Deck_RB_Bulls",
+"image": "redbull_sun",
+"center": [
+0,
+0.782,
+0.75
+],
+"text": [
+-1,
+0,
+0
+],
+"dir": [
+0,
+0.03,
+-1
+],
+"width": 0.325,
+"on": [
+"Body_Skin"
+],
+"both": false,
+"back": 0.02,
+"depth": 0.14,
+"split": true
+},
+{
+"name": "Deck_RB_Word",
+"image": "redbull_word",
+"center": [
+0,
+0.88,
+0.75
+],
+"text": [
+-1,
+0,
+0
+],
+"dir": [
+0,
+0.03,
+-1
+],
+"width": 0.3,
+"on": [
+"Body_Skin"
+],
+"both": false,
+"back": 0.02,
+"depth": 0.14,
+"split": true
+},
+{
+"name": "Foot_MyPaddock",
+"image": "mypaddock_white",
+"center": [
+0.033,
+0.846,
+0.722
+],
+"text": [
+0,
+1,
+0.03
+],
+"dir": [
+-1,
+0,
+-0.05
+],
+"width": 0.106,
+"on": [
+"Halo_Foot"
+],
+"both": true,
+"back": 0.06,
+"depth": 0.08
+},
+{
+"name": "Halo_Damac",
+"image": "damac_white",
+"center": [
+0.262,
+1.195,
+0.85
+],
+"text": [
+0.42,
+1,
+-0.15
+],
+"dir": [
+-0.9,
+0.4,
+-0.25
+],
+"width": 0.135,
+"on": [
+"Halo_Hoop"
+],
+"both": true
+},
+{
+"name": "Halo_Visa",
+"image": "visa_white",
+"center": [
+0.33,
+1.405,
+0.795
+],
+"text": [
+0.1,
+1,
+-0.19
+],
+"dir": [
+-1,
+0.1,
+-0.15
+],
+"width": 0.108,
+"on": [
+"Halo_Hoop"
+],
+"both": true
+},
+{
+"name": "Halo_TAG",
+"image": "tagheuer_color",
+"center": [
+0.078,
+1.085,
+0.89
+],
+"text": [
+0.45,
+1,
+0
+],
+"dir": [
+-0.05,
+0.1,
+-1
+],
+"width": 0.07,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.1
+},
+{
+"name": "HaloIn_ATT",
+"image": "att_white",
+"center": [
+0.15,
+1.15,
+0.862
+],
+"text": [
+-0.7,
+-0.8,
+0.05
+],
+"dir": [
+0.62,
+-0.45,
+-0.62
+],
+"width": 0.07,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.1
+},
+{
+"name": "HaloIn_Ford",
+"image": "ford_oval",
+"center": [
+0.224,
+1.235,
+0.872
+],
+"text": [
+-0.42,
+-1,
+0.15
+],
+"dir": [
+0.35,
+-0.15,
+-0.93
+],
+"width": 0.052,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.1
+},
+{
+"name": "HaloIn_Racing",
+"image": "racing_white",
+"center": [
+0.203,
+1.252,
+0.85
+],
+"text": [
+-0.42,
+-1,
+0.15
+],
+"dir": [
+0.75,
+-0.2,
+-0.6
+],
+"width": 0.076,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.1
+},
+{
+"name": "HaloIn_Ava",
+"image": "avatrade_line",
+"center": [
+0.262,
+1.395,
+0.812
+],
+"text": [
+-0.14,
+-1,
+0.19
+],
+"dir": [
+0.8,
+0,
+-0.55
+],
+"width": 0.12,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.1
+},
+{
+"name": "HaloIn_Strip",
+"image": "halo_strip",
+"center": [
+0.225,
+1.25,
+0.812
+],
+"text": [
+-0.36,
+-1,
+0.17
+],
+"dir": [
+1,
+-0.2,
+0.1
+],
+"width": 0.14,
+"on": [
+"Halo_Hoop"
+],
+"both": true,
+"back": 0.05,
+"depth": 0.1
+},
+{
+"name": "Hump_GateMark",
+"image": "gate_mark",
+"center": [
+0.284,
+1.405,
+0.728
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.8,
+-0.57
+],
+"width": 0.046,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.08,
+"depth": 0.14
+},
+{
+"name": "Hump_GateWord",
+"image": "gate_word",
+"center": [
+0.284,
+1.385,
+0.688
+],
+"text": [
+1,
+0,
+0
+],
+"dir": [
+0,
+0.8,
+-0.57
+],
+"width": 0.068,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.08,
+"depth": 0.14
+},
+{
+"name": "Mirror_Visa",
+"image": "visa_white",
+"center": [
+0.598,
+0.99,
+0.8
+],
+"text": [
+-1,
+0,
+0
+],
+"dir": [
+0,
+0.05,
+-1
+],
+"width": 0.105,
+"on": [
+"Mirror_Shell"
+],
+"both": true,
+"depth": 0.1
+},
+{
+"name": "Rim_Name",
+"image": "driver_name",
+"center": [
+0.272,
+1.175,
+0.72
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+0,
+0,
+-1
+],
+"width": 0.165,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Pod_Damac",
+"image": "damac_white",
+"center": [
+0.49,
+1.33,
+0.7
+],
+"text": [
+0.05,
+1,
+0
+],
+"dir": [
+-0.12,
+0,
+-1
+],
+"width": 0.215,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Lip_Pepe",
+"image": "pepejeans_white",
+"center": [
+0.462,
+1.108,
+0.7
+],
+"text": [
+0.68,
+0.74,
+-0.05
+],
+"dir": [
+-0.1,
+0.1,
+-1
+],
+"width": 0.185,
+"on": [
+"Body_Skin"
+],
+"both": true,
+"back": 0.1,
+"depth": 0.2
+},
+{
+"name": "Mark_E",
+"image": "mark_e",
+"center": [
+0.2,
+2.005,
+0.735
+],
+"text": [
+0,
+1,
+0
+],
+"dir": [
+-1,
+0,
+-0.6
+],
+"width": 0.105,
+"on": [
+"Body_Skin",
+"Engine_Cover",
+"Airbox"
+],
+"both": true,
+"split": true,
+"back": 0.1,
+"depth": 0.2
 }
 ]

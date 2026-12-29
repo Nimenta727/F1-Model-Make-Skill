@@ -180,10 +180,11 @@
  },
  "reuse": {
   "front_rim": {
-   "same": "待改",
-   "see": "短而粗的辐条，成对分布，外圈深盘亮黑；现在还是通用库的细长辐条",
+   "same": "已改",
+   "see": "7 根辐条，每根是两条筋夹着凹槽，根部花瓣形散开；外圈深盘亮黑，有 8 个小铜片；轮心银灰带红标记，中间金色轴头",
    "from": [
-    "side_nose_austria.jpg"
+    "side_nose_austria.jpg",
+    "mid_high_austria.jpg"
    ]
   },
   "rear_rim": {
@@ -213,15 +214,15 @@
    "from": []
   },
   "exhaust": {
-   "same": "待改",
-   "see": "尾管明显更粗，上方有银色隔热罩；现在还是通用库的样式",
+   "same": "已改",
+   "see": "一根干净的亮银粗管，尾端斜切，支柱内侧有银色隔热板，没有外露的吊架和小盒子",
    "from": [
     "rear_miami.png"
    ]
   },
   "crash_light": {
-   "same": "一样",
-   "see": "细长碰撞结构，方形尾灯带荧光黄框",
+   "same": "已改",
+   "see": "末端收窄，竖长荧光黄框，中间竖椭圆灯环：透明棱面灯罩、暗红灯珠、中间灰盖板带低位摄像头窗",
    "from": [
     "rear_miami.png",
     "rear45_melbourne.png"
@@ -229,7 +230,7 @@
   },
   "halo": {
    "same": "已改",
-   "see": "后腿早早埋进车身隆起，旁边有两片小导流片",
+   "see": "立柱比通用件靠前约 9 厘米，脚下有亮蓝底座；管身是哑光近黑；后腿在头盔后有接缝，往后是亮蓝整流罩沉进车身；旁边两片小导流片",
    "from": [
     "mid_high_austria.jpg",
     "podside_baku_c.png"
@@ -253,10 +254,12 @@
    ]
   },
   "sensors": {
-   "same": "待改",
-   "see": "鼻锥上是几根细杆弯成的框架，不是单根皮托管",
+   "same": "已改",
+   "see": "两根细钢杆弯成倒 U 形，中间一根黑色细支柱，顶上横着探头；天线在座舱前，约 30 厘米高；3 号后面有一道朝前的进气缝和小玻璃罩",
    "from": [
-    "cockpit_zandvoort.jpg"
+    "cockpit_zandvoort.jpg",
+    "front_close_zandvoort.jpg",
+    "side_mid_austria.jpg"
    ]
   },
   "camera": {

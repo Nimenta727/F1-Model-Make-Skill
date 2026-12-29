@@ -1,10 +1,16 @@
 {
  "mode": "zones",
- "base": "#0A2062",
+ "pearl": {
+  "flake": 0.5,
+  "edge": 0.22,
+  "rough": 0.31,
+  "metal": 0.9
+ },
+ "base": "#062270",
  "zones": [
   {
    "name": "底色",
-   "color": "#0A2062",
+   "color": "#062270",
    "finish": "metal",
    "on": [
     "body",
@@ -13,18 +19,21 @@
    ]
   },
   {
-   "name": "织锦暗纹",
-   "color": "#071440",
-   "finish": "gloss",
+   "name": "菱形大块",
+   "color": "#020614",
+   "finish": "metal",
    "on": [
     "body",
     "cover"
    ],
    "pattern": {
-    "size": 0.021,
-    "density": 0.5,
-    "tilt": 14,
-    "seed": 3
+    "kind": "diamonds",
+    "size": 0.034,
+    "density": 0.6,
+    "tilt": 4,
+    "seed": 3,
+    "spread": 0.34,
+    "alpha": 0.8
    },
    "limit": {
     "z": [
@@ -33,7 +42,63 @@
     ],
     "x": [
      0,
-     0.57
+     0.6
+    ]
+   }
+  },
+  {
+   "name": "菱形中块",
+   "color": "#020614",
+   "finish": "metal",
+   "on": [
+    "body",
+    "cover"
+   ],
+   "pattern": {
+    "kind": "diamonds",
+    "size": 0.0165,
+    "density": 0.42,
+    "tilt": 4,
+    "seed": 5,
+    "spread": 0.27,
+    "alpha": 0.75
+   },
+   "limit": {
+    "z": [
+     0.34,
+     1.1
+    ],
+    "x": [
+     0,
+     0.6
+    ]
+   }
+  },
+  {
+   "name": "菱形小点",
+   "color": "#020614",
+   "finish": "metal",
+   "on": [
+    "body",
+    "cover"
+   ],
+   "pattern": {
+    "kind": "diamonds",
+    "size": 0.0072,
+    "density": 0.26,
+    "tilt": 4,
+    "seed": 9,
+    "spread": 0.22,
+    "alpha": 0.85
+   },
+   "limit": {
+    "z": [
+     0.34,
+     1.1
+    ],
+    "x": [
+     0,
+     0.6
     ]
    }
   },
@@ -160,6 +225,60 @@
     [
      0.3,
      0.0
+    ]
+   ]
+  },
+  {
+   "name": "进气口上唇露碳",
+   "color": "#0B0C0F",
+   "finish": "carbon",
+   "view": "top",
+   "round": 1,
+   "on": [
+    "body"
+   ],
+   "limit": {
+    "z": [
+     0.53,
+     0.7
+    ]
+   },
+   "polygon": [
+    [
+     0.955,
+     0.262
+    ],
+    [
+     1.03,
+     0.352
+    ],
+    [
+     1.09,
+     0.425
+    ],
+    [
+     1.16,
+     0.5
+    ],
+    [
+     1.24,
+     0.562
+    ],
+    [
+     1.33,
+     0.612
+    ],
+    [
+     1.372,
+     0.64
+    ],
+    [
+     1.372,
+     1.0
+    ],
+    [
+     0.955,
+     1.0
     ]
    ]
   },
@@ -483,7 +602,10 @@
  ],
  "parts": {
   "WL_RimDisc_*": "#07080A",
-  "Halo_Hoop": "#080C20",
+  "Halo_Hoop": {
+   "color": "#05070F",
+   "finish": "satin"
+  },
   "Headrest_Foam": "#FFC400",
   "Headrest_Shell": "#0A1550",
   "Roll_Hoop_Fairing*": "#FFC400",
