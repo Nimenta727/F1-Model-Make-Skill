@@ -212,6 +212,14 @@ def apply(sp, surf, car):
                 continue
             uvs(o, y0, y1, vf)
             o.data.materials[0] = M
+    part_colors(sp)
+    print("涂装：%d 个色块" % len(zones))
+
+
+def part_colors(sp):
+    """整件换色：livery.json 的 parts。"""
+    import bpy
+    O = bpy.data.objects
     for pat, c in (sp.get("parts") or {}).items():                  # 其他整件换色：{"FW_Main": "#...", ...}
         m = bpy.data.materials["LV_Black"].copy()
         m.name = "Paint_Part_" + pat.strip("*")
@@ -226,4 +234,3 @@ def apply(sp, surf, car):
             if o.data.users > 1:
                 o.data = o.data.copy()
             o.data.materials[0] = m
-    print("涂装：%d 个色块" % len(zones))

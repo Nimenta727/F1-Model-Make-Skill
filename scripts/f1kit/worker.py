@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bpy                                                       # noqa: E402
 
 from f1kit import brief, camera, checks, decals, livery, make, parts, render   # noqa: E402
-from f1kit.common import NAMES, Car, F1Error, library, md5, read_json, write_json   # noqa: E402
+from f1kit.common import NAMES, Car, F1Error, library, match, md5, read_json, write_json   # noqa: E402
 from f1kit.shell import Shell                                    # noqa: E402
 from f1kit.surface import Surface, apply as apply_surface         # noqa: E402
 
@@ -99,6 +99,7 @@ def build(car, args):
     livery.apply(car.sub("livery"), s, car)
     bpy.context.view_layer.update()
     miss = parts.tyres(car.get("tyres"), car)
+    parts.rubber()
     rep = decals.apply(car.sub("decals") or [], car)
     rep += [dict(name="轮胎字标", image=m, cover=0, status="缺图") for m in miss]
     for t in ("CTRL_Wheels", "CTRL_FrontWing", "CTRL_RearWing"):
@@ -116,6 +117,47 @@ def build(car, args):
     with open(base + "_report.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(checks.text(res) + "\n")
     print(checks.text(res))
+    print("已保存：" + out)
+
+
+def refresh(car, args):
+    """只换标志、轮胎材质、整件颜色和点名的小零件，不重建车身。改涂装时又快又省内存，配置低的电脑也能跑。
+
+    file=旧文件；parts=零件名,… 重做 parts.json 里的这些零件（不能是要在车身上开口的）；
+    decals=标志名,… 只重贴这些标志，不写就全部重贴；check=0 跳过全车检查（内存不到 8 GB 时用，之后要在别处补查）；out=新文件。"""
+    p = open_car(car, args.get("file"))
+    s, G = surface(car), read_json(NAMES)
+    want = [k for k in args.get("parts", "").split(",") if k]
+    P = [q for q in car.sub("parts") or [] if match(q.get("name", ""), want)] if want else []
+    bad = [q["name"] for q in P if q["type"] in ("inlet", "vents", "exitduct", "cockpit", "airbox")]
+    if bad:
+        raise F1Error("这些零件要在车身上开口，得用 build：" + "、".join(bad))
+    make.run(P, {"car": car, "surface": s, "groups": G, "parts": parts, "make": make})
+    livery.part_colors(car.sub("livery") or {})
+    parts.rubber()
+    D, only = car.sub("decals") or [], [k for k in args.get("decals", "").split(",") if k]
+    if only:
+        D = [q for q in D if match(q["name"], only)]
+        if not D:
+            raise F1Error("decals.json 里没有这些标志：" + "、".join(only))
+    for o in [o for o in bpy.data.objects if o.name.startswith("Logo_") and (not only or match(o.name[5:], only))]:
+        bpy.data.objects.remove(o)
+    bpy.context.view_layer.update()
+    rep = decals.apply(D, car)
+    bad = [q["name"] for q in rep if q["status"] != "好"]
+    if bad:
+        print("标志没贴好：" + "、".join(bad))
+    out = args.get("out") or car.next_out()
+    if os.path.exists(out):
+        raise F1Error("不覆盖旧文件：%s" % out)
+    res = [] if args.get("check") == "0" else checks.run(car, s, G, rep)
+    bpy.ops.outliner.orphans_purge(do_recursive=True)
+    bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
+    base = os.path.splitext(out)[0]
+    write_json(base + "_report.json", {"car": car.id, "file": os.path.basename(out), "from": os.path.basename(p), "md5": md5(out), "checks": res, "decals": rep, "estimates": car.get("estimates", default=[])})
+    with open(base + "_report.txt", "w", encoding="utf-8", newline="\n") as f:
+        f.write((checks.text(res) if res else "这一版跳过了全车检查，要补跑 check") + "\n")
+    print(checks.text(res) if res else "跳过了全车检查")
     print("已保存：" + out)
 
 
@@ -238,7 +280,7 @@ def measure(car, args):
         print(json.dumps(s.measure(y), ensure_ascii=False))
 
 
-CMD = {"build": build, "check": check, "preview": preview, "solve": solve, "locate": locate, "overlay": overlay, "measure": measure}
+CMD = {"build": build, "refresh": refresh, "check": check, "preview": preview, "solve": solve, "locate": locate, "overlay": overlay, "measure": measure}
 
 
 def main(argv):

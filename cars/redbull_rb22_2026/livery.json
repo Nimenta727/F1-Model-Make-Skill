@@ -482,6 +482,7 @@
   }
  ],
  "parts": {
+  "WL_RimDisc_*": "#07080A",
   "Halo_Hoop": "#080C20",
   "Headrest_Foam": "#FFC400",
   "Headrest_Shell": "#0A1550",

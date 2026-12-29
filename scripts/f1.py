@@ -8,6 +8,7 @@ python f1.py logos <车>                   检查标志
 python f1.py measure <车> [y=1.5,1.8]     看参考车身的截面数据
 python f1.py solve <车>                   由照片反推相机
 python f1.py build <车>                   生成 .blend，并自动检查
+python f1.py refresh <车> [file=旧文件] [parts=零件名,…]   只换标志、轮胎、颜色和小零件，不重建车身
 python f1.py overlay <车> [photo=side]    同机位和照片叠加对比
 python f1.py locate <车> photo=side px=820,410;900,415   照片像素换算成车身坐标
 python f1.py preview <车> [views=quick|clay|all|hero,pod] [samples=24] [width=900]
@@ -34,7 +35,7 @@ for s in (sys.stdout, sys.stderr):                               # Windows 控�
 from f1kit.common import CARS, Car, F1Error, library, md5, write_json   # noqa: E402
 
 MIN = (5, 2)
-IN_BLENDER = {"build", "check", "preview", "solve", "locate", "overlay", "measure"}
+IN_BLENDER = {"build", "refresh", "check", "preview", "solve", "locate", "overlay", "measure"}
 
 
 def candidates():

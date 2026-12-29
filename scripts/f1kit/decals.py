@@ -2,19 +2,21 @@
 
 decals 每一项：
   {"name", "image": 不带扩展名, "center": [x,y,z], "text": 文字方向, "dir": 投影方向（朝车身里）, "width": 米,
-   "on": [零件名], "both": 左右都贴, "color": 可选，单色覆盖, "split": 图案故意分在两个零件上时写 true, "back","depth","jump": 可选, "parent": 可选}
+   "on": [零件名], "both": 左右都贴, "color": 可选，单色覆盖, "split": 图案故意分在两个零件上时写 true, "back","depth","jump": 可选, "parent": 可选,
+   "along": [[x,y],...] 文字顺着这条线弯曲倾斜（如翼片中线），"finish": "foil" 反光膜}
 """
 import math
 
 import numpy as np
 
 from .common import F1Error, bvh, color, match
+from .mathx import pchip
 from .parts import alpha
 
 
-def material(img, path, tint):
+def material(img, path, tint, finish=None):
     import bpy
-    nm = "Logo_" + img + ("" if tint is None else "_" + "%02X%02X%02X" % tuple(int(255 * v) for v in color(tint)))
+    nm = "Logo_" + img + ("" if tint is None else "_" + "%02X%02X%02X" % tuple(int(255 * v) for v in color(tint))) + ("" if not finish else "_" + finish)
     if nm in bpy.data.materials:
         return bpy.data.materials[nm]
     m = bpy.data.materials.new(nm)
@@ -33,6 +35,11 @@ def material(img, path, tint):
     t.links.new(b.outputs[0], o.inputs[0])
     for k, v in (("Roughness", .30), ("Coat Weight", 1.), ("Coat Roughness", .03), ("Coat IOR", 1.55)):
         b.inputs[k].default_value = v
+    if finish == "foil":                                          # 反光膜：带金属反射，亮处会跟着环境变
+        for k, v in (("Metallic", .72), ("Roughness", .13), ("Coat Roughness", .015)):
+            b.inputs[k].default_value = v
+    elif finish:
+        raise F1Error("贴花 finish 只能是 foil")
     return m
 
 
@@ -44,12 +51,14 @@ class Projector:
         import bpy
         names = tuple(sorted(o.name for o in bpy.data.objects if o.type == "MESH" and match(o.name, pats) and not o.name.startswith("Logo_") and not o.hide_render))
         if names not in self.cache:
+            while len(self.cache) > 2:                              # 只留最近几棵树，省内存
+                self.cache.pop(next(iter(self.cache)))
             self.cache[names] = bvh(names) if names else None
         if self.cache[names] is None:
             raise F1Error("贴花的目标零件不存在：%s" % pats)
         return self.cache[names]
 
-    def patch(self, asp, c, u, d, w, on, back=.12, depth=.12, off=.0004, jump=.02, dens=.004, roll=0., ink=None, **_):
+    def patch(self, asp, c, u, d, w, on, back=.12, depth=.12, off=.0004, jump=.02, dens=.004, roll=0., ink=None, along=None, **_):
         from mathutils import Matrix, Vector as V
         from mathutils.geometry import barycentric_transform as BT
         T, _, P, N = self.tree(on)
@@ -60,12 +69,31 @@ class Projector:
         if roll:
             R = Matrix.Rotation(math.radians(roll), 3, -d)
             u, v = R @ u, R @ v
+        row = None
+        if along:                                                 # 文字顺着一条线走（如翼片中线），每个字跟着当地方向倾斜
+            A = np.array([list(p) + [c.z] * (3 - len(p)) for p in along], float)
+            s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=1))]
+            m = s[-1] / 2
+
+            def row(a):
+                t = m + (a - .5) * w
+                f = [pchip(s, A[:, k]) for k in range(3)] if row.f is None else row.f
+                row.f = f
+                e = 1e-3
+                q, g = V([float(k(t)) for k in f]), V([float(k(min(t + e, s[-1])) - k(max(t - e, 0))) for k in f])
+                g = (g - g.dot(d) * d).normalized()
+                return q, (-d).cross(g).normalized()
+            row.f = None
+            if w > s[-1] + 1e-6:
+                raise F1Error("贴花 along 的线（%.3f 米）比图案宽度（%.3f 米）短" % (s[-1], w))
         nu, nv = max(6, int(w / dens)), max(4, int(h / dens))
         G, vs, ns, uv, miss = {}, [], [], [], 0
+        R0 = [row(i / nu) for i in range(nu + 1)] if row else None
         for j in range(nv + 1):
             for i in range(nu + 1):
                 a, b = i / nu, j / nv
-                q, n, f, t = T.ray_cast(c + u * (a - .5) * w + v * (b - .5) * h - d * back, d, back + depth)
+                o = R0[i][0] + R0[i][1] * (b - .5) * h if row else c + u * (a - .5) * w + v * (b - .5) * h
+                q, n, f, t = T.ray_cast(o - d * back, d, back + depth)
                 if q is None:
                     miss += 1
                     continue
@@ -117,7 +145,7 @@ def apply(items, car):
         if not path:
             rep.append(dict(name=it["name"], image=it["image"], cover=0, status="缺图"))
             continue
-        M = material(it["image"], path, it.get("color"))
+        M = material(it["image"], path, it.get("color"), it.get("finish"))
         im = next(n for n in M.node_tree.nodes if n.type == "TEX_IMAGE").image
         many = it.get("patches") or [it]
         ink = alpha(path)
@@ -127,7 +155,7 @@ def apply(items, car):
             for p in many:
                 q = dict(it, **p)
                 tag, c, t, d = sides(q)[k]
-                r = pr.patch(im.size[1] / im.size[0], c, t, d, q["width"], q["on"], ink=ink, **{a: q[a] for a in ("back", "depth", "off", "jump", "dens", "roll") if a in q})
+                r = pr.patch(im.size[1] / im.size[0], c, t, d, q["width"], q["on"], ink=ink, **{a: q[a] for a in ("back", "depth", "off", "jump", "dens", "roll", "along") if a in q})
                 b = len(vs)
                 vs += r[0]
                 fs += [tuple(b + i for i in f) for f in r[1]]

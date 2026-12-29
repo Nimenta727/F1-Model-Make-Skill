@@ -371,6 +371,102 @@ def tyres(sp, car):
     return miss
 
 
+def rubber():
+    """轮胎橡胶。胎面：细密的周向磨纹、暖灰色、肩部更光；侧壁：深灰带一点光泽、同心细棱、字标略旧，不是一片死黑加纯色贴纸。"""
+    import bpy
+
+    def kit(t):
+        def op(kind, *a):
+            n = t.nodes.new("ShaderNodeMath")
+            n.operation = kind
+            for i, v in enumerate(a):
+                if isinstance(v, (int, float)):
+                    n.inputs[i].default_value = v
+                else:
+                    t.links.new(v, n.inputs[i])
+            return n.outputs[0]
+
+        def mix(f, a, b, rgb=True):
+            n = t.nodes.new("ShaderNodeMix")
+            n.data_type = "RGBA" if rgb else "FLOAT"
+            k = "RGBA" if rgb else "VALUE"
+            S = [i for i in n.inputs if i.type == k and i.enabled]
+            S = S if rgb else S[-2:]
+            for i, v in zip(S, (a, b)):
+                if isinstance(v, (tuple, float, int)):
+                    i.default_value = (*v, 1) if rgb else v
+                else:
+                    t.links.new(v, i)
+            if isinstance(f, (int, float)):
+                n.inputs[0].default_value = f
+            else:
+                t.links.new(f, n.inputs[0])
+            return next(o for o in n.outputs if o.type == k and o.enabled)
+
+        def step(v, lo, hi):
+            n = t.nodes.new("ShaderNodeMapRange")
+            n.interpolation_type = "SMOOTHSTEP"
+            t.links.new(v, n.inputs["Value"])
+            n.inputs["From Min"].default_value, n.inputs["From Max"].default_value = lo, hi
+            return n.outputs[0]
+
+        def noise(x, y, z, scale=1., detail=2.):
+            c, n = t.nodes.new("ShaderNodeCombineXYZ"), t.nodes.new("ShaderNodeTexNoise")
+            for i, v in enumerate((x, y, z)):
+                t.links.new(v, c.inputs[i])
+            t.links.new(c.outputs[0], n.inputs["Vector"])
+            n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = scale, detail
+            return next(o for o in n.outputs if o.type == "VALUE")
+        c, s = t.nodes.new("ShaderNodeTexCoord"), t.nodes.new("ShaderNodeSeparateXYZ")
+        t.links.new(c.outputs["Object"], s.inputs[0])
+        x, y, z = s.outputs
+        r = op("SQRT", op("ADD", op("MULTIPLY", y, y), op("MULTIPLY", z, z)))
+        return op, mix, step, noise, x, y, z, r, op("DIVIDE", y, r), op("DIVIDE", z, r)
+
+    def out(t, col, rough, h, dist):
+        b, o, k = t.nodes.new("ShaderNodeBsdfPrincipled"), t.nodes.new("ShaderNodeOutputMaterial"), t.nodes.new("ShaderNodeBump")
+        k.inputs["Strength"].default_value, k.inputs["Distance"].default_value = .6, dist
+        b.inputs["Sheen Weight"].default_value, b.inputs["Sheen Roughness"].default_value = .10, .45
+        for a, i in ((col, b.inputs["Base Color"]), (rough, b.inputs["Roughness"]), (h, k.inputs["Height"]), (k.outputs[0], b.inputs["Normal"]), (b.outputs[0], o.inputs[0])):
+            t.links.new(a, i)
+    m = bpy.data.materials["WL_Tread"]
+    t = m.node_tree
+    t.nodes.clear()
+    op, mix, step, noise, x, y, z, r, cy, cz = kit(t)
+    fine = noise(op("MULTIPLY", x, 1500), op("MULTIPLY", cy, 2.2), op("MULTIPLY", cz, 2.2), 1, 3)      # 周向细磨纹
+    band = noise(op("MULTIPLY", x, 95), op("MULTIPLY", cy, .7), op("MULTIPLY", cz, .7), 1, 2)          # 宽一点的磨损带
+    grit = noise(x, y, z, 1600, 2)
+    worn = step(r, .3455, .3520)                                  # 0 肩部，1 胎面
+    k = op("MULTIPLY", worn, op("ADD", op("MULTIPLY", fine, .62), op("MULTIPLY", band, .38)))
+    out(t, mix(k, (.0145, .0140, .0138), (.078, .073, .070)), op("ADD", mix(worn, .40, .50, False), op("MULTIPLY", op("SUBTRACT", fine, .5), .22)),
+        op("ADD", op("MULTIPLY", op("MULTIPLY", fine, worn), .7), op("MULTIPLY", grit, .3)), .00035)
+    for nm in ("WL_Sidewall", "WL_Sidewall_L"):
+        m = bpy.data.materials.get(nm)
+        if m is None:
+            continue
+        t = m.node_tree
+        im = next(n.image for n in t.nodes if n.type == "TEX_IMAGE")
+        old = t.nodes.get("Mix.001")
+        col = tuple(old.inputs[i].default_value[:3] for i in range(len(old.inputs)) if old.inputs[i].type == "RGBA")[0] if old else tuple(m.get("f1_band", (.6, .02, .03)))
+        m["f1_band"] = col
+        t.nodes.clear()
+        op, mix, step, noise, x, y, z, r, cy, cz = kit(t)
+        c, g, q = t.nodes.new("ShaderNodeTexCoord"), t.nodes.new("ShaderNodeTexImage"), t.nodes.new("ShaderNodeSeparateColor")
+        g.image = im
+        t.links.new(c.outputs["UV"], g.inputs[0])
+        t.links.new(g.outputs[0], q.inputs[0])
+        mark, relief = q.outputs[0], q.outputs[1]
+        big, fleck, grit = noise(x, y, z, 26, 4), noise(x, y, z, 420, 3), noise(x, y, z, 1500, 2)
+        ribs = op("MULTIPLY", op("ADD", op("MULTIPLY", op("SINE", op("MULTIPLY", r, 2 * math.pi / .0021)), .5), .5),
+                  op("ADD", op("MULTIPLY", step(r, .3290, .3300), op("SUBTRACT", 1, step(r, .3420, .3430))), op("MULTIPLY", step(r, .2500, .2508), op("SUBTRACT", 1, step(r, .2575, .2583)))))
+        ribs = op("MULTIPLY", ribs, op("SUBTRACT", 1, mark))
+        dust = op("MULTIPLY", step(r, .300, .350), step(big, .40, .75))
+        base = mix(op("MULTIPLY", dust, .8), mix(big, (.0125, .0122, .0124), (.0230, .0222, .0216)), (.062, .057, .053))
+        ink = mix(op("ADD", op("MULTIPLY", step(fleck, .52, .74), .32), op("MULTIPLY", dust, .18)), tuple(.86 * v for v in col), tuple(.42 * v + .012 for v in col))
+        out(t, mix(mark, base, ink), op("ADD", mix(mark, .39, .50, False), op("MULTIPLY", op("SUBTRACT", big, .5), .22)),
+            op("ADD", op("ADD", op("MULTIPLY", relief, .8), op("MULTIPLY", ribs, .16)), op("MULTIPLY", grit, .035)), .0011)
+
+
 def alpha(path):
     """读 PNG 的透明通道（下到上）。"""
     import bpy
