@@ -142,6 +142,7 @@ def refresh(car, args):
             raise F1Error("decals.json 里没有这些标志：" + "、".join(only))
     for o in [o for o in bpy.data.objects if o.name.startswith("Logo_") and (not only or match(o.name[5:], only))]:
         bpy.data.objects.remove(o)
+    bpy.ops.outliner.orphans_purge(do_recursive=True)             # 清掉旧图，换过的标志图才会重新读
     bpy.context.view_layer.update()
     rep = decals.apply(D, car)
     bad = [q["name"] for q in rep if q["status"] != "好"]
